@@ -33,6 +33,9 @@ const HeroSection: React.FC = () => {
         <source src={VIDEO_URL} type="video/mp4" />
       </video>
 
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-black/40 z-[1]" />
+
       {/* Navigation Bar */}
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
