@@ -1,27 +1,34 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, ArrowUpRight, Heart, Sparkles } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
-
+import { Heart, Menu, X } from 'lucide-react';
+import { useLanguage, Language } from '../context/LanguageContext';
 
 const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4';
 
-const NAV_LINKS = ['About', 'Works', 'Services', 'Testimonial'];
+const LANGUAGES: { code: Language; name: string }[] = [
+  { code: 'ko', name: '한국어' },
+  { code: 'en', name: 'EN' },
+  { code: 'ja', name: '日本語' },
+  { code: 'zh', name: '中文' },
+  { code: 'es', name: 'ES' },
+];
 
 const HeroSection: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const scrollToLoveTest = () => {
-    const el = document.getElementById('love-test-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const navLinks = [
+    { label: t('nav_about'), path: '/about' },
+    { label: t('nav_products'), path: '/products' },
+    { label: t('nav_payment'), path: '/payment' },
+    { label: t('nav_refund'), path: '/refund' },
+    { label: t('nav_terms'), path: '/terms' },
+  ];
 
   return (
-    <section className="relative min-h-[90vh] flex flex-col overflow-hidden">
+    <section className="relative min-h-[100svh] flex flex-col overflow-hidden">
       {/* Video Background */}
       <video
         autoPlay
@@ -33,7 +40,7 @@ const HeroSection: React.FC = () => {
         <source src={VIDEO_URL} type="video/mp4" />
       </video>
 
-      {/* Dark overlay for text readability */}
+      {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/40 z-[1]" />
 
       {/* Navigation Bar */}
@@ -41,35 +48,68 @@ const HeroSection: React.FC = () => {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="relative z-20 mx-4 md:mx-8 mt-4 md:mt-6"
+        className="relative z-20 mx-3 md:mx-8 mt-3 md:mt-6"
       >
-        <div className="bg-white/95 backdrop-blur-sm rounded-[16px] shadow-lg px-5 md:px-8 py-3 flex items-center justify-between">
-          {/* Logo */}
-          <div className="font-barlow font-bold text-xl tracking-tight text-[hsl(var(--hero-dark))]">
-            Logoisum
+        <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg px-4 md:px-6 py-2.5 md:py-3">
+          {/* Top row: Language buttons */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1 flex-wrap">
+              {LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  onClick={() => setLanguage(lang.code)}
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-all ${
+                    language === lang.code
+                      ? 'bg-primary text-primary-foreground shadow-sm'
+                      : 'text-muted-foreground hover:bg-muted'
+                  }`}
+                >
+                  {lang.name}
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile menu toggle */}
+            <button
+              className="md:hidden p-1.5 rounded-lg hover:bg-muted transition"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
 
-          {/* Center Menu - hidden on mobile */}
-          <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link}
-                href={`#${link.toLowerCase()}`}
-                className="font-barlow font-medium text-sm text-[hsl(var(--hero-dark))] hover:opacity-60 transition-opacity"
+          {/* Desktop nav links */}
+          <div className="hidden md:flex items-center gap-6 mt-2 pt-2 border-t border-border">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="font-barlow font-medium text-sm text-foreground/80 hover:text-primary transition-colors"
               >
-                {link}
-              </a>
+                {link.label}
+              </Link>
             ))}
           </div>
 
-          {/* CTA Button */}
-          <button className="flex items-center gap-2 bg-[hsl(var(--hero-dark))] text-white font-barlow font-medium text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity">
-            <span className="hidden sm:inline">Book A Free Meeting</span>
-            <span className="sm:hidden">Book</span>
-            <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-              <ArrowUpRight size={14} className="rotate-0" />
-            </span>
-          </button>
+          {/* Mobile nav links */}
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              className="md:hidden mt-2 pt-2 border-t border-border flex flex-col gap-2"
+            >
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className="font-barlow font-medium text-sm text-foreground/80 hover:text-primary transition-colors py-1.5"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </motion.div>
+          )}
         </div>
       </motion.nav>
 
@@ -105,7 +145,7 @@ const HeroSection: React.FC = () => {
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => navigate('/test')}
-          className="mt-8 flex items-center gap-3 bg-white text-[hsl(var(--hero-dark))] font-barlow font-semibold text-base md:text-lg px-8 md:px-10 py-3.5 md:py-4 rounded-full shadow-xl hover:shadow-2xl transition-shadow"
+          className="mt-8 flex items-center gap-3 bg-white text-foreground font-barlow font-semibold text-base md:text-lg px-8 md:px-10 py-3.5 md:py-4 rounded-full shadow-xl hover:shadow-2xl transition-shadow"
         >
           <Heart size={18} fill="currentColor" />
           {t('start_button')}
