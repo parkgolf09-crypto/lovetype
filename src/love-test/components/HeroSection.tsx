@@ -18,6 +18,7 @@ const HeroSection: React.FC = () => {
   const navigate = useNavigate();
   const { t, language, setLanguage } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
   const navLinks = [
     { label: t('nav_about'), path: '/about' },
@@ -28,13 +29,26 @@ const HeroSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative min-h-[100svh] flex flex-col overflow-hidden">
+    <section className="relative min-h-[100svh] flex flex-col overflow-hidden bg-foreground">
+      {/* Loading skeleton */}
+      {!videoLoaded && (
+        <div className="absolute inset-0 z-[2] bg-foreground flex items-center justify-center">
+          <motion.div
+            animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            <Heart size={48} className="text-primary" fill="currentColor" />
+          </motion.div>
+        </div>
+      )}
+
       {/* Video Background */}
       <video
         autoPlay
         loop
         muted
         playsInline
+        onCanPlayThrough={() => setVideoLoaded(true)}
         className="absolute inset-0 w-full h-full object-cover z-0"
       >
         <source src={VIDEO_URL} type="video/mp4" />
