@@ -29,7 +29,7 @@ interface CompatibilityCardProps {
 }
 
 const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
-  level, emoji, partnerName, partnerCode, title, description, colors,
+  level, emoji, partnerName, partnerCode, title, description, colors, myTypeCode, myTypeName,
 }) => {
   const { getLoveTypes } = useLanguage();
   const LOVE_TYPES = getLoveTypes();
@@ -50,8 +50,8 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
       </div>
       <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
       <AiCompatibility
-        typeCode=""
-        typeName=""
+        typeCode={myTypeCode}
+        typeName={myTypeName}
         partnerCode={partnerCode}
         partnerName={partnerName}
       />
