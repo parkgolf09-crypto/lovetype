@@ -47,6 +47,12 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
         <p dangerouslySetInnerHTML={{ __html: getSummaryFromDescription(partnerType.description).replace(/\n/g, '<br />') }} />
       </div>
       <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
+      <AiCompatibility
+        typeCode=""
+        typeName=""
+        partnerCode={partnerCode}
+        partnerName={partnerName}
+      />
     </div>
   );
 };
