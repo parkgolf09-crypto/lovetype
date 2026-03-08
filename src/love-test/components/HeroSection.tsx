@@ -33,6 +33,9 @@ const HeroSection: React.FC = () => {
         <source src={VIDEO_URL} type="video/mp4" />
       </video>
 
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-black/40 z-[1]" />
+
       {/* Navigation Bar */}
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
@@ -78,10 +81,10 @@ const HeroSection: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <h1>
-            <span className="block font-barlow font-semibold text-white text-3xl md:text-5xl lg:text-6xl tracking-[-2px] md:tracking-[-4px]">
+            <span className="block font-barlow font-bold text-white text-3xl md:text-5xl lg:text-6xl tracking-[-2px] md:tracking-[-4px] drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
               {t('start_title')}
             </span>
-            <span className="block font-instrument italic text-white text-5xl md:text-7xl lg:text-[84px] mt-1 md:mt-2">
+            <span className="block font-instrument italic text-white text-2xl md:text-4xl lg:text-5xl mt-2 md:mt-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] max-w-4xl mx-auto">
               {t('start_subtitle')}
             </span>
           </h1>
@@ -91,7 +94,7 @@ const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-6 font-barlow font-medium text-base md:text-lg text-white/80 max-w-lg"
+          className="mt-6 font-barlow font-medium text-base md:text-lg text-white max-w-lg drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]"
           dangerouslySetInnerHTML={{ __html: t('start_description') }}
         />
 
