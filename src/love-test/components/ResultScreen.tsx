@@ -153,6 +153,13 @@ const ResultScreen: React.FC = () => {
         )}
       </div>
 
+      {/* AI Deep Analysis */}
+      <AiAnalysis
+        typeCode={result.code}
+        typeName={result.name}
+        typeDescription={result.description}
+      />
+
       <ShareCard />
 
       <div className="mt-12 mb-8 p-6 bg-muted rounded-xl text-left border border-border">
