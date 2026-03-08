@@ -102,7 +102,7 @@ const ResultScreen: React.FC = () => {
   const challengeColors = { gradientFrom: 'from-gray-200', gradientTo: 'to-slate-300', border: 'border-slate-400', text: 'text-slate-900', titleText: 'text-slate-800', summaryBg: 'bg-slate-100' };
 
   return (
-    <div className="text-center relative">
+    <div className="text-center relative result-content">
       <div className="my-6 text-gray-700 text-left bg-gray-50 p-5 rounded-lg leading-relaxed border-l-4 border-pink-400">
         <div dangerouslySetInnerHTML={{ __html: summary.trim().replace(/\n/g, '<br />') }} />
         <div className="pt-4 space-y-4">
