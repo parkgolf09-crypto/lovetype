@@ -5,6 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { getSummaryFromDescription } from '../constants';
 import { LoveType } from '../types';
 import { getTypeFallbackImage } from '../imageFallbacks';
+import AiAnalysis from './AiAnalysis';
+import AiChatbot from './AiChatbot';
+import AiCompatibility from './AiCompatibility';
 
 interface CompatibilityCardProps {
   level: string;
@@ -13,6 +16,8 @@ interface CompatibilityCardProps {
   partnerCode: string;
   title: string;
   description: string;
+  myTypeCode: string;
+  myTypeName: string;
   colors: {
     gradientFrom: string;
     gradientTo: string;
@@ -24,7 +29,7 @@ interface CompatibilityCardProps {
 }
 
 const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
-  level, emoji, partnerName, partnerCode, title, description, colors,
+  level, emoji, partnerName, partnerCode, title, description, colors, myTypeCode, myTypeName,
 }) => {
   const { getLoveTypes } = useLanguage();
   const LOVE_TYPES = getLoveTypes();
@@ -44,6 +49,12 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
         <p dangerouslySetInnerHTML={{ __html: getSummaryFromDescription(partnerType.description).replace(/\n/g, '<br />') }} />
       </div>
       <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
+      <AiCompatibility
+        typeCode={myTypeCode}
+        typeName={myTypeName}
+        partnerCode={partnerCode}
+        partnerName={partnerName}
+      />
     </div>
   );
 };
@@ -137,18 +148,25 @@ const ResultScreen: React.FC = () => {
         <h2 className="text-2xl font-bold text-center text-foreground mb-4">{t('compat_report_title')}</h2>
 
         {best && LOVE_TYPES[best.partnerCode] && (
-          <CompatibilityCard level={compatLevels.best} emoji="💖" {...best} colors={bestColors} />
+          <CompatibilityCard level={compatLevels.best} emoji="💖" {...best} colors={bestColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
         {good && LOVE_TYPES[good.partnerCode] && (
-          <CompatibilityCard level={compatLevels.good} emoji="👍" {...good} colors={goodColors} />
+          <CompatibilityCard level={compatLevels.good} emoji="👍" {...good} colors={goodColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
         {soSo && LOVE_TYPES[soSo.partnerCode] && (
-          <CompatibilityCard level={compatLevels.soSo} emoji="🤔" {...soSo} colors={soSoColors} />
+          <CompatibilityCard level={compatLevels.soSo} emoji="🤔" {...soSo} colors={soSoColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
         {challenge && LOVE_TYPES[challenge.partnerCode] && (
-          <CompatibilityCard level={compatLevels.challenge} emoji="🌀" {...challenge} colors={challengeColors} />
+          <CompatibilityCard level={compatLevels.challenge} emoji="🌀" {...challenge} colors={challengeColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
       </div>
+
+      {/* AI Deep Analysis */}
+      <AiAnalysis
+        typeCode={result.code}
+        typeName={result.name}
+        typeDescription={result.description}
+      />
 
       <ShareCard />
 
@@ -170,6 +188,9 @@ const ResultScreen: React.FC = () => {
           {t('result_retry_button')}
         </button>
       </div>
+
+      {/* AI Chatbot */}
+      <AiChatbot typeCode={result.code} typeName={result.name} />
     </div>
   );
 };
