@@ -18,6 +18,7 @@ const HeroSection: React.FC = () => {
   const navigate = useNavigate();
   const { t, language, setLanguage } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
   const navLinks = [
     { label: t('nav_about'), path: '/about' },
