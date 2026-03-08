@@ -5,6 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { getSummaryFromDescription } from '../constants';
 import { LoveType } from '../types';
 import { getTypeFallbackImage } from '../imageFallbacks';
+import AiAnalysis from './AiAnalysis';
+import AiChatbot from './AiChatbot';
+import AiCompatibility from './AiCompatibility';
 
 interface CompatibilityCardProps {
   level: string;
