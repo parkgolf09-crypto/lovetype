@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -42,6 +42,9 @@
     --love-peach: 20 80% 85%;
     --love-cream: 40 60% 95%;
     --love-deep: 340 60% 20%;
+
+    --hero-dark: 0 0% 13%;
+    --hero-light: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -108,9 +111,17 @@
   .font-display {
     font-family: 'Playfair Display', serif;
   }
-  
+
   .font-body {
     font-family: 'DM Sans', sans-serif;
+  }
+
+  .font-barlow {
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .font-instrument {
+    font-family: 'Instrument Serif', serif;
   }
 
   .gradient-love {
