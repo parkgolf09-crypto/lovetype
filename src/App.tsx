@@ -10,12 +10,17 @@ import ResultScreen from "./love-test/components/ResultScreen";
 import LanguageSelector from "./love-test/components/LanguageSelector";
 import HeroSection from "./love-test/components/HeroSection";
 import NotFound from "./pages/NotFound";
+import About from "./pages/About";
+import Products from "./pages/Products";
+import Payment from "./pages/Payment";
+import RefundPolicy from "./pages/RefundPolicy";
+import Terms from "./pages/Terms";
 
 const queryClient = new QueryClient();
 
 const LoveTestLayout = ({ children }: { children: React.ReactNode }) => (
-  <div className="min-h-screen gradient-love-soft font-body flex items-center justify-center p-4 md:p-8">
-    <div className="w-full max-w-3xl mx-auto glass-card rounded-3xl shadow-2xl p-6 md:p-10 relative overflow-hidden">
+  <div className="min-h-[100svh] gradient-love-soft font-body flex items-center justify-center p-4 md:p-8 safe-area-padding">
+    <div className="w-full max-w-3xl mx-auto glass-card rounded-3xl shadow-2xl p-5 md:p-10 relative overflow-hidden">
       <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-love-pink/20 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-love-lavender/20 blur-3xl pointer-events-none" />
       <LanguageSelector />
@@ -48,6 +53,11 @@ const App = () => (
             <Route path="/" element={<LandingPage />} />
             <Route path="/test" element={<LoveTestLayout><TestScreen /></LoveTestLayout>} />
             <Route path="/result/:typeCode" element={<LoveTestLayout><ResultScreen /></LoveTestLayout>} />
+            <Route path="/about" element={<About />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/payment" element={<Payment />} />
+            <Route path="/refund" element={<RefundPolicy />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

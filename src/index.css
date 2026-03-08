@@ -102,6 +102,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html {
+    /* Toss in-app browser: prevent pull-to-refresh */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    height: 100%;
+    height: -webkit-fill-available;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: 'DM Sans', sans-serif;
@@ -112,6 +120,9 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+    /* Toss in-app: full height */
+    min-height: 100svh;
+    min-height: -webkit-fill-available;
   }
 
   /* Allow text selection only in input fields */
@@ -120,6 +131,8 @@
     -moz-user-select: text;
     -ms-user-select: text;
     user-select: text;
+    /* Prevent auto-zoom on mobile (Toss in-app) */
+    font-size: 16px !important;
   }
 }
 
@@ -138,6 +151,14 @@
 
   .font-instrument {
     font-family: 'Instrument Serif', serif;
+  }
+
+  /* Safe area padding for notched devices */
+  .safe-area-padding {
+    padding-top: env(safe-area-inset-top, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
   }
 
   .gradient-love {
