@@ -4,6 +4,7 @@ import ShareCard from './ShareCard';
 import { useLanguage } from '../context/LanguageContext';
 import { getSummaryFromDescription } from '../constants';
 import { LoveType } from '../types';
+import { getTypeFallbackImage } from '../imageFallbacks';
 
 interface CompatibilityCardProps {
   level: string;
@@ -39,10 +40,10 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
         </h3>
         <p className={`font-semibold ${colors.titleText} mt-1`}>{title}</p>
       </div>
-      <div className={`mt-3 p-3 ${colors.summaryBg} rounded-md text-sm text-gray-700 leading-relaxed`}>
+      <div className={`mt-3 p-3 ${colors.summaryBg} rounded-md text-sm leading-relaxed`}>
         <p dangerouslySetInnerHTML={{ __html: getSummaryFromDescription(partnerType.description).replace(/\n/g, '<br />') }} />
       </div>
-      <p className="text-sm text-gray-700 mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
+      <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
     </div>
   );
 };
@@ -61,10 +62,12 @@ const ResultScreen: React.FC = () => {
     return LOVE_TYPES[code];
   }, [typeCode, LOVE_TYPES]);
 
+  const resultCode = result?.code || '';
+
   useEffect(() => {
     setIsImageLoading(true);
     setImageError(false);
-  }, [result]);
+  }, [resultCode]);
 
   const { summary, details } = useMemo(() => {
     if (!result?.description) return { summary: '', details: [] };
@@ -77,16 +80,16 @@ const ResultScreen: React.FC = () => {
   if (!result || !result.compatibility) {
     return (
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-red-500">{t('result_not_found_title')}</h2>
-        <p className="mt-4 text-gray-600">{t('result_not_found_desc')}</p>
-        <button onClick={() => navigate('/')} className="mt-6 px-6 py-2 bg-pink-500 text-white font-semibold rounded-full hover:bg-pink-600 transition">
+        <h2 className="text-2xl font-bold text-destructive">{t('result_not_found_title')}</h2>
+        <p className="mt-4 text-muted-foreground">{t('result_not_found_desc')}</p>
+        <button onClick={() => navigate('/')} className="mt-6 px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-full hover:bg-primary/90 transition">
           {t('result_back_to_start')}
         </button>
       </div>
     );
   }
 
-  const placeholderImageUrl = 'https://image.pollinations.ai/prompt/Ghibli%20style%20a%20beautifully%20decorated%20love%20potion%20bottle%20with%20glowing%20hearts';
+  const fallbackImage = getTypeFallbackImage(result.code);
   const { best, good, soSo, challenge } = result.compatibility;
 
   const compatLevels = {
@@ -103,7 +106,7 @@ const ResultScreen: React.FC = () => {
 
   return (
     <div className="text-center relative result-content">
-      <div className="my-6 text-gray-700 text-left bg-gray-50 p-5 rounded-lg leading-relaxed border-l-4 border-pink-400">
+      <div className="my-6 text-left bg-card p-5 rounded-lg leading-relaxed border-l-4 border-primary">
         <div dangerouslySetInnerHTML={{ __html: summary.trim().replace(/\n/g, '<br />') }} />
         <div className="pt-4 space-y-4">
           {details.map((part, index) => (
@@ -112,24 +115,26 @@ const ResultScreen: React.FC = () => {
         </div>
       </div>
 
-      <p className="font-semibold text-pink-500">{result.title}</p>
-      <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 my-2">{result.name} ({result.code})</h2>
+      <p className="font-semibold text-primary">{result.title}</p>
+      <h2 className="text-3xl md:text-4xl font-extrabold text-foreground my-2">{result.name} ({result.code})</h2>
 
-      <div className="relative w-48 h-48 mx-auto my-6 rounded-full shadow-2xl border-4 border-white flex items-center justify-center bg-gray-200 overflow-hidden">
-        <div className={`w-full h-full bg-gray-300 animate-pulse transition-opacity duration-300 ${isImageLoading ? 'opacity-100' : 'opacity-0'}`} />
+      <div className="relative w-48 h-48 mx-auto my-6 rounded-full shadow-2xl border-4 border-background flex items-center justify-center overflow-hidden">
+        {isImageLoading && !imageError && (
+          <div className="absolute inset-0 bg-muted animate-pulse" />
+        )}
         <img
           key={result.code}
-          src={imageError ? placeholderImageUrl : result.imageUrl}
+          src={imageError ? fallbackImage : result.imageUrl}
           onLoad={() => setIsImageLoading(false)}
           onError={() => { setIsImageLoading(false); setImageError(true); }}
           alt={result.name}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${isImageLoading ? 'opacity-0' : 'opacity-100'}`}
+          className={`w-full h-full object-cover transition-opacity duration-500 ${isImageLoading && !imageError ? 'opacity-0' : 'opacity-100'}`}
           referrerPolicy="no-referrer"
         />
       </div>
 
       <div className="my-8 text-left space-y-4">
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-4">{t('compat_report_title')}</h2>
+        <h2 className="text-2xl font-bold text-center text-foreground mb-4">{t('compat_report_title')}</h2>
 
         {best && LOVE_TYPES[best.partnerCode] && (
           <CompatibilityCard level={compatLevels.best} emoji="💖" {...best} colors={bestColors} />
@@ -147,9 +152,9 @@ const ResultScreen: React.FC = () => {
 
       <ShareCard />
 
-      <div className="mt-12 mb-8 p-6 bg-gray-100 rounded-xl text-left border border-gray-200">
-        <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-3">{t('methodology_title')}</h3>
-        <ul className="text-xs text-gray-500 space-y-2 list-disc pl-4">
+      <div className="mt-12 mb-8 p-6 bg-muted rounded-xl text-left border border-border">
+        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-3">{t('methodology_title')}</h3>
+        <ul className="text-xs text-muted-foreground space-y-2 list-disc pl-4">
           <li>{t('methodology_1')}</li>
           <li>{t('methodology_2')}</li>
           <li>{t('methodology_3')}</li>
@@ -160,7 +165,7 @@ const ResultScreen: React.FC = () => {
       <div className="mt-8 flex justify-center">
         <button
           onClick={() => navigate('/')}
-          className="px-8 py-3 bg-gray-700 text-white font-bold rounded-full hover:bg-gray-800 transition-transform transform hover:scale-105"
+          className="px-8 py-3 bg-foreground text-background font-bold rounded-full hover:opacity-90 transition-transform transform hover:scale-105"
         >
           {t('result_retry_button')}
         </button>

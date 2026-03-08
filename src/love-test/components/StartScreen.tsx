@@ -3,12 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { motion } from 'framer-motion';
 import { Heart, Sparkles, ArrowRight } from 'lucide-react';
+import { getTypeFallbackImage } from '../imageFallbacks';
 
 const StartScreen: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
-  const placeholderImageUrl = 'https://image.pollinations.ai/prompt/Ghibli%20style%20two%20people%20in%20love%20under%20a%20starry%20sky';
+
+  // Use a stable fallback instead of pollinations
+  const heroImage = imageError
+    ? getTypeFallbackImage('ENFP')
+    : 'https://image.pollinations.ai/prompt/Ghibli%20style%20two%20people%20in%20love%2C%20looking%20at%20a%20sky%20full%20of%20constellations%20representing%20different%20personalities';
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] relative">
@@ -44,7 +49,7 @@ const StartScreen: React.FC = () => {
       >
         <div className="w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden shadow-2xl border-4 border-primary/20 animate-pulse-glow">
           <img
-            src={imageError ? placeholderImageUrl : "https://image.pollinations.ai/prompt/Ghibli%20style%20two%20people%20in%20love%2C%20looking%20at%20a%20sky%20full%20of%20constellations%20representing%20different%20personalities"}
+            src={heroImage}
             alt="love icon"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
