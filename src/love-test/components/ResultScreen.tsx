@@ -16,6 +16,8 @@ interface CompatibilityCardProps {
   partnerCode: string;
   title: string;
   description: string;
+  myTypeCode: string;
+  myTypeName: string;
   colors: {
     gradientFrom: string;
     gradientTo: string;
