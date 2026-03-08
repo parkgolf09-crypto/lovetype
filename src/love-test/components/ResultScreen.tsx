@@ -148,16 +148,16 @@ const ResultScreen: React.FC = () => {
         <h2 className="text-2xl font-bold text-center text-foreground mb-4">{t('compat_report_title')}</h2>
 
         {best && LOVE_TYPES[best.partnerCode] && (
-          <CompatibilityCard level={compatLevels.best} emoji="💖" {...best} colors={bestColors} />
+          <CompatibilityCard level={compatLevels.best} emoji="💖" {...best} colors={bestColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
         {good && LOVE_TYPES[good.partnerCode] && (
-          <CompatibilityCard level={compatLevels.good} emoji="👍" {...good} colors={goodColors} />
+          <CompatibilityCard level={compatLevels.good} emoji="👍" {...good} colors={goodColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
         {soSo && LOVE_TYPES[soSo.partnerCode] && (
-          <CompatibilityCard level={compatLevels.soSo} emoji="🤔" {...soSo} colors={soSoColors} />
+          <CompatibilityCard level={compatLevels.soSo} emoji="🤔" {...soSo} colors={soSoColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
         {challenge && LOVE_TYPES[challenge.partnerCode] && (
-          <CompatibilityCard level={compatLevels.challenge} emoji="🌀" {...challenge} colors={challengeColors} />
+          <CompatibilityCard level={compatLevels.challenge} emoji="🌀" {...challenge} colors={challengeColors} myTypeCode={result.code} myTypeName={result.name} />
         )}
       </div>
 
