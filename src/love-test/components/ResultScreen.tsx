@@ -188,6 +188,9 @@ const ResultScreen: React.FC = () => {
           {t('result_retry_button')}
         </button>
       </div>
+
+      {/* AI Chatbot */}
+      <AiChatbot typeCode={result.code} typeName={result.name} />
     </div>
   );
 };
