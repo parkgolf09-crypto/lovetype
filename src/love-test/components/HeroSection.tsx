@@ -84,7 +84,7 @@ const HeroSection: React.FC = () => {
             <span className="block font-barlow font-bold text-white text-3xl md:text-5xl lg:text-6xl tracking-[-2px] md:tracking-[-4px] drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
               {t('start_title')}
             </span>
-            <span className="block font-instrument italic text-white text-4xl md:text-6xl lg:text-[72px] mt-2 md:mt-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+            <span className="block font-instrument italic text-white text-2xl md:text-4xl lg:text-5xl mt-2 md:mt-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] max-w-4xl mx-auto">
               {t('start_subtitle')}
             </span>
           </h1>
