@@ -11,6 +11,7 @@ const NAV_LINKS = ['About', 'Works', 'Services', 'Testimonial'];
 
 const HeroSection: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const scrollToLoveTest = () => {
     const el = document.getElementById('love-test-section');
