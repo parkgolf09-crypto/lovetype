@@ -91,7 +91,7 @@ const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-6 font-barlow font-medium text-base md:text-lg text-white/80 max-w-lg"
+          className="mt-6 font-barlow font-medium text-base md:text-lg text-white max-w-lg drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]"
           dangerouslySetInnerHTML={{ __html: t('start_description') }}
         />
 
