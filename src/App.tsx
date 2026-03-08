@@ -13,10 +13,16 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const LoveTestLayout = ({ children }: { children: React.ReactNode }) => (
-  <div className="min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200 font-sans flex items-center justify-center p-4">
-    <div className="w-full max-w-3xl mx-auto bg-white/70 backdrop-blur-xl rounded-2xl shadow-2xl p-6 md:p-8">
+  <div className="min-h-screen gradient-love-soft font-body flex items-center justify-center p-4 md:p-8">
+    <div className="w-full max-w-3xl mx-auto glass-card rounded-3xl shadow-2xl p-6 md:p-10 relative overflow-hidden">
+      {/* Decorative blurred circles */}
+      <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-love-pink/20 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-love-lavender/20 blur-3xl pointer-events-none" />
+      
       <LanguageSelector />
-      {children}
+      <div className="relative z-10">
+        {children}
+      </div>
     </div>
   </div>
 );
