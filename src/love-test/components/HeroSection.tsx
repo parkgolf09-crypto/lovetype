@@ -79,10 +79,10 @@ const HeroSection: React.FC = () => {
         >
           <h1>
             <span className="block font-barlow font-semibold text-white text-3xl md:text-5xl lg:text-6xl tracking-[-2px] md:tracking-[-4px]">
-              Agency that makes your
+              {t('start_title')}
             </span>
             <span className="block font-instrument italic text-white text-5xl md:text-7xl lg:text-[84px] mt-1 md:mt-2">
-              videos & reels viral
+              {t('start_subtitle')}
             </span>
           </h1>
         </motion.div>
@@ -92,9 +92,8 @@ const HeroSection: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
           className="mt-6 font-barlow font-medium text-base md:text-lg text-white/80 max-w-lg"
-        >
-          Short-form video editing for Influencers, Creators and Brands
-        </motion.p>
+          dangerouslySetInnerHTML={{ __html: t('start_description') }}
+        />
 
         <motion.button
           initial={{ opacity: 0, y: 20 }}
@@ -102,11 +101,11 @@ const HeroSection: React.FC = () => {
           transition={{ duration: 0.6, delay: 1.0 }}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
-          onClick={scrollToLoveTest}
+          onClick={() => navigate('/test')}
           className="mt-8 flex items-center gap-3 bg-white text-[hsl(var(--hero-dark))] font-barlow font-semibold text-base md:text-lg px-8 md:px-10 py-3.5 md:py-4 rounded-full shadow-xl hover:shadow-2xl transition-shadow"
         >
-          <Play size={18} fill="currentColor" />
-          See Our Workreel
+          <Heart size={18} fill="currentColor" />
+          {t('start_button')}
         </motion.button>
       </div>
 
