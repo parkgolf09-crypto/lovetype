@@ -1,6 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Play, ArrowUpRight, Heart, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { Play, ArrowUpRight } from 'lucide-react';
 
 const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4';
