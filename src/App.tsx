@@ -15,6 +15,7 @@ import Products from "./pages/Products";
 import Payment from "./pages/Payment";
 import RefundPolicy from "./pages/RefundPolicy";
 import Terms from "./pages/Terms";
+import Support from "./pages/Support";
 
 const queryClient = new QueryClient();
 
@@ -58,6 +59,7 @@ const App = () => (
             <Route path="/payment" element={<Payment />} />
             <Route path="/refund" element={<RefundPolicy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/support" element={<Support />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </HashRouter>

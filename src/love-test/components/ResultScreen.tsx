@@ -8,6 +8,7 @@ import { getTypeFallbackImage } from '../imageFallbacks';
 import AiAnalysis from './AiAnalysis';
 import AiChatbot from './AiChatbot';
 import AiCompatibility from './AiCompatibility';
+import { useTts } from '../hooks/useTts';
 
 interface CompatibilityCardProps {
   level: string;
@@ -65,6 +66,7 @@ const ResultScreen: React.FC = () => {
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
   const { t, getLoveTypes } = useLanguage();
+  const { speaking, toggle } = useTts();
   const LOVE_TYPES = getLoveTypes();
 
   const result = useMemo(() => {
@@ -180,7 +182,13 @@ const ResultScreen: React.FC = () => {
         </ul>
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-8 flex justify-center gap-3">
+        <button
+          onClick={() => toggle(`${result.title}. ${result.name}. ${summary}`)}
+          className="px-6 py-3 bg-primary/10 text-primary font-bold rounded-full hover:bg-primary/20 transition"
+        >
+          {speaking ? `⏹ ${t('result_stop')}` : `🔊 ${t('result_listen')}`}
+        </button>
         <button
           onClick={() => navigate('/')}
           className="px-8 py-3 bg-foreground text-background font-bold rounded-full hover:opacity-90 transition-transform transform hover:scale-105"
