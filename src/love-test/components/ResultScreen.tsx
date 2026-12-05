@@ -70,7 +70,7 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
 const ResultScreen: React.FC = () => {
   const { typeCode } = useParams<{ typeCode: string }>();
   const navigate = useNavigate();
-  const { t, getLoveTypes } = useLanguage();
+  const { t, getLoveTypes, language } = useLanguage();
   const { speaking, toggle } = useTts();
   const premium = usePremium();
   const LOVE_TYPES = getLoveTypes();
@@ -101,7 +101,7 @@ const ResultScreen: React.FC = () => {
     );
   }
 
-  const fallbackImage = getTypeFallbackImage(result.code);
+  const fallbackImage = getTypeFallbackImage(result.code, language);
   const { best, good, soSo, challenge } = result.compatibility;
 
   const compatLevels = {

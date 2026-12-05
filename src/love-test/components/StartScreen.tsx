@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { motion } from 'framer-motion';
@@ -7,13 +7,9 @@ import { getTypeFallbackImage } from '../imageFallbacks';
 
 const StartScreen: React.FC = () => {
   const navigate = useNavigate();
-  const { t } = useLanguage();
-  const [imageError, setImageError] = useState(false);
+  const { t, language } = useLanguage();
 
-  // Use a stable fallback instead of pollinations
-  const heroImage = imageError
-    ? getTypeFallbackImage('ENFP')
-    : 'https://image.pollinations.ai/prompt/Ghibli%20style%20two%20people%20in%20love%2C%20looking%20at%20a%20sky%20full%20of%20constellations%20representing%20different%20personalities';
+  const heroImage = getTypeFallbackImage('ENFP', language);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] relative">
@@ -52,8 +48,6 @@ const StartScreen: React.FC = () => {
             src={heroImage}
             alt="love icon"
             className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-            onError={() => setImageError(true)}
           />
         </div>
         <motion.div

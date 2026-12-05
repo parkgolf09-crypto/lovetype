@@ -9,7 +9,7 @@ const TestScreen: React.FC = () => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [scores, setScores] = useState<Scores>({ E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 });
   const navigate = useNavigate();
-  const { getQuestions } = useLanguage();
+  const { getQuestions, language } = useLanguage();
   const QUESTIONS = getQuestions();
 
   const handleAnswerClick = (value: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P') => {
@@ -31,7 +31,7 @@ const TestScreen: React.FC = () => {
 
   const currentQuestion = QUESTIONS[currentQuestionIndex];
   const progress = ((currentQuestionIndex) / QUESTIONS.length) * 100;
-  const fallbackImage = getQuestionFallbackImage(currentQuestionIndex);
+  const fallbackImage = getQuestionFallbackImage(currentQuestionIndex, language);
 
   if (!currentQuestion) return null;
 

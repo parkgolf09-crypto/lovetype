@@ -1,27 +1,7 @@
-// Tarot-style SVG card images for love test
-// Code-generated data URLs: instant load, unique per question/type, no external requests
+// Tarot card images for love test — real card names and meanings
+// Code-generated SVG data URLs: instant load, unique per question/type, no external requests
 
-const QUESTION_EMOJIS = [
-  '🏠', // Q1: staying home vs going out
-  '💬', // Q2: conversation style
-  '🤗', // Q3: comforting partner
-  '✈️', // Q4: trip planning
-  '🎁', // Q5: anniversary gift
-  '😤', // Q6: arguing
-  '👋', // Q7: introducing partner
-  '🗺️', // Q8: getting lost
-  '❤️', // Q9: saying I love you
-  '⏰', // Q10: keeping promises
-  '📞', // Q11: hard times
-  '💔', // Q12: after breakup
-];
-
-const TYPE_EMOJIS: Record<string, string> = {
-  ISTJ: '📚', ISFJ: '🛡️', INFJ: '🔮', INTJ: '♟️',
-  ISTP: '🐱', ISFP: '🎨', INFP: '📝', INTP: '💡',
-  ESTP: '🏄', ESFP: '🎤', ENFP: '🦋', ENTP: '⚡',
-  ESTJ: '👔', ESFJ: '🤝', ENFJ: '🌟', ENTJ: '👑',
-};
+import { QUESTION_TAROT, TYPE_TAROT, GENERIC_TAROT, TarotCard } from './tarot';
 
 // [bgTop, bgBottom, accent] — deep mystical tarot palettes
 const TAROT_PALETTES: [string, string, string][] = [
@@ -43,16 +23,9 @@ const TAROT_PALETTES: [string, string, string][] = [
   ['#241A08', '#0E0902', '#FCD34D'], // desert sun
 ];
 
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-
-function createTarotCardDataUrl(
-  emoji: string,
-  palette: [string, string, string],
-  numeral: string,
-  caption: string,
-  size = 400,
-): string {
+function createTarotCardDataUrl(card: TarotCard, palette: [string, string, string], indexLabel: string, lang: 'ko' | 'en', size = 400): string {
   const [bgTop, bgBottom, accent] = palette;
+  const meaning = lang === 'ko' ? card.meaning.ko : card.meaning.en;
   const stars = Array.from({ length: 14 }, (_, i) => {
     const x = (i * 97 + 31) % size;
     const y = (i * 53 + 17) % size;
@@ -61,13 +34,24 @@ function createTarotCardDataUrl(
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="${accent}" opacity="${o}"/>`;
   }).join('');
 
+  // wrap card name into up to 2 lines
+  const words = card.name.split(' ');
+  let line1 = '', line2 = '';
+  for (const w of words) {
+    if (!line2 && (line1 + ' ' + w).trim().length <= 14) line1 = (line1 + ' ' + w).trim();
+    else line2 = (line2 + ' ' + w).trim();
+  }
+  const nameSize = size * 0.085;
+  const nameY = line2 ? size * 0.47 : size * 0.5;
+  const meaningSize = Math.min(size * 0.042, (size * 0.78) / Math.max(meaning.length, 1) * 1.6);
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" style="stop-color:${bgTop}"/>
       <stop offset="100%" style="stop-color:${bgBottom}"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
       <stop offset="0%" style="stop-color:${accent}" stop-opacity="0.35"/>
       <stop offset="100%" style="stop-color:${accent}" stop-opacity="0"/>
     </radialGradient>
@@ -77,26 +61,27 @@ function createTarotCardDataUrl(
   <rect width="${size}" height="${size}" rx="${size * 0.06}" fill="url(#glow)"/>
   <rect x="${size * 0.07}" y="${size * 0.07}" width="${size * 0.86}" height="${size * 0.86}" rx="${size * 0.04}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.8"/>
   <rect x="${size * 0.105}" y="${size * 0.105}" width="${size * 0.79}" height="${size * 0.79}" rx="${size * 0.03}" fill="none" stroke="${accent}" stroke-width="1" opacity="0.35"/>
-  <text x="50%" y="17%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.075}" letter-spacing="4">✦</text>
-  <text x="50%" y="13.5%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.11}" font-weight="bold" letter-spacing="3">${numeral}</text>
-  <text x="50%" y="60%" text-anchor="middle" dominant-baseline="middle" font-size="${size * 0.34}">${emoji}</text>
-  <text x="50%" y="82%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.055}" letter-spacing="5" opacity="0.9">${caption}</text>
-  <text x="50%" y="90%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.045}" letter-spacing="3" opacity="0.6">✦ ✦ ✦</text>
+  <text x="50%" y="14%" text-anchor="middle" fill="${accent}" font-family="Georgia, 'Times New Roman', serif" font-size="${size * 0.075}" letter-spacing="4">✦</text>
+  <text x="50%" y="10.5%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.055}" letter-spacing="2" opacity="0.85">${indexLabel}</text>
+  <text x="50%" y="${nameY * 100 / size}%" text-anchor="middle" fill="#F5E9D0" font-family="Georgia, 'Times New Roman', serif" font-size="${nameSize}" font-weight="bold" letter-spacing="1.5">${line1}</text>
+  ${line2 ? `<text x="50%" y="${(nameY + nameSize * 1.15) * 100 / size}%" text-anchor="middle" fill="#F5E9D0" font-family="Georgia, serif" font-size="${nameSize}" font-weight="bold" letter-spacing="1.5">${line2}</text>` : ''}
+  <text x="50%" y="78%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.038}" letter-spacing="2" opacity="0.9">${card.keywords}</text>
+  <text x="50%" y="86%" text-anchor="middle" fill="#E8DCC8" font-family="sans-serif" font-size="${meaningSize}" opacity="0.85">${meaning}</text>
+  <text x="50%" y="93%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.04}" letter-spacing="3" opacity="0.6">✦ ✦ ✦</text>
 </svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-export function getQuestionFallbackImage(questionIndex: number): string {
-  const emoji = QUESTION_EMOJIS[questionIndex] || '❓';
+export function getQuestionFallbackImage(questionIndex: number, lang: 'ko' | 'en' | string = 'ko'): string {
+  const card = QUESTION_TAROT[questionIndex] || GENERIC_TAROT;
   const palette = TAROT_PALETTES[questionIndex % TAROT_PALETTES.length];
-  const numeral = ROMAN[questionIndex] || `${questionIndex + 1}`;
-  return createTarotCardDataUrl(emoji, palette, numeral, 'LOVE TYPE', 400);
+  return createTarotCardDataUrl(card, palette, `No.${questionIndex + 1}`, lang === 'ko' ? 'ko' : 'en', 400);
 }
 
-export function getTypeFallbackImage(typeCode: string): string {
-  const codes = Object.keys(TYPE_EMOJIS);
+export function getTypeFallbackImage(typeCode: string, lang: 'ko' | 'en' | string = 'ko'): string {
+  const card = TYPE_TAROT[typeCode] || GENERIC_TAROT;
+  const codes = Object.keys(TYPE_TAROT);
   const idx = Math.max(0, codes.indexOf(typeCode));
-  const emoji = TYPE_EMOJIS[typeCode] || '💕';
   const palette = TAROT_PALETTES[idx % TAROT_PALETTES.length];
-  return createTarotCardDataUrl(emoji, palette, typeCode, 'LOVE TYPE', 600);
+  return createTarotCardDataUrl(card, palette, typeCode, lang === 'ko' ? 'ko' : 'en', 600);
 }
