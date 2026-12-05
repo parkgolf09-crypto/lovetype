@@ -129,6 +129,19 @@ const ResultScreen: React.FC = () => {
 
       <DimensionBars />
 
+      {!premium && (
+        <button
+          onClick={() => navigate('/payment')}
+          className="w-full my-6 p-5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white text-left shadow-lg hover:opacity-90 transition"
+        >
+          <span className="block text-lg font-extrabold">👑 {t('premium_lock_title')}</span>
+          <span className="block text-sm mt-1 opacity-90">{t('premium_lock_desc')}</span>
+          <span className="inline-block mt-3 px-4 py-1.5 bg-white/20 rounded-full text-sm font-bold">
+            {t('premium_lock_cta')}
+          </span>
+        </button>
+      )}
+
       <p className="font-semibold text-primary">{result.title}</p>
       <h2 className="text-3xl md:text-4xl font-extrabold text-foreground my-2">{result.name} ({result.code})</h2>
 

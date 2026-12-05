@@ -23,7 +23,6 @@ const HeroSection: React.FC = () => {
   const navLinks = [
     { label: t('nav_about'), path: '/about' },
     { label: t('nav_products'), path: '/products' },
-    { label: t('nav_payment'), path: '/payment' },
     { label: t('nav_refund'), path: '/refund' },
     { label: t('nav_terms'), path: '/terms' },
     { label: t('nav_privacy'), path: '/privacy' },
