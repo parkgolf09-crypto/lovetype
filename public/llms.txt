@@ -1,0 +1,31 @@
+# 내 연애 유형은? (Love Type 16)
+
+> MBTI 16가지 성격으로 나의 연애 성향을 분석하는 무료 심리 테스트. 12문항 2지선다로 에너지(E/I), 정보인식(S/N), 판단(T/F), 생활방식(J/P) 4개 축을 측정해 16가지 연애 유형으로 분류하며, 유형별 특징·궁합·연애 조언을 리포트로 제공한다. 토스 미니앱(앱인토스)으로도 서비스되며, AI 심층 분석과 1:1 연애 상담을 지원한다.
+
+## 주요 페이지
+
+- 홈(MBTI 연애 테스트): https://lovetype.tossquiz.com/
+- 블로그: https://lovetype.tossquiz.com/blog/index.html
+- 사이트맵: https://lovetype.tossquiz.com/sitemap.xml
+
+## 테스트 방식
+
+- 12개 상황 질문에 2지선다로 답하면 MBTI 4축(E/I, S/N, T/F, J/P) 점수를 집계해 16가지 유형(예: ENFP, INFJ, ISTJ) 중 하나로 분류한다.
+- 결과에는 유형명, 연애 강점·약점, 잘 맞는 상대 유형(베스트/굿/보통/도전) 궁합 리포트, 4축 백분율 분석이 포함된다.
+
+### MBTI 연애
+
+- MBTI 16가지 연애 유형 총정리 — 나의 숨은 연애 성향 찾기: https://lovetype.tossquiz.com/blog/mbti-love-types-overview
+
+### 유형별 분석
+
+- ENFP 연애 스타일 분석 — 열정 캠페이너의 사랑법: https://lovetype.tossquiz.com/blog/enfp-love-style
+
+### 궁합 가이드
+
+- MBTI별 잘 맞는 커플 조합 — 궁합 가이드: https://lovetype.tossquiz.com/blog/mbti-compatibility-guide
+
+## 참고
+
+- 테스트 결과는 참고용 성향 분석이며 실제 연애 결과를 보장하지 않는다.
+- 문의: kimfaraim@gmail.com

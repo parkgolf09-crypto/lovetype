@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "blog": "node scripts/gen-blog-pages.mjs",
+    "build": "node scripts/gen-blog-pages.mjs && vite build",
     "toss:build": "vite build && ait build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
