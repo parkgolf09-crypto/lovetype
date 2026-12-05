@@ -25,3 +25,4 @@ dist-ssr
 
 # Toss mini-app build artifact
 *.ait
+dist-deploy.zip
