@@ -8,7 +8,7 @@ import { getTypeFallbackImage } from '../imageFallbacks';
 import AiAnalysis from './AiAnalysis';
 import AiChatbot from './AiChatbot';
 import AiCompatibility from './AiCompatibility';
-import PremiumLock, { usePremium } from './PremiumLock';
+import { usePaid } from '../hooks/usePaid';
 import DimensionBars from './DimensionBars';
 import { TYPE_TAROT } from '../tarot';
 import { useTts } from '../hooks/useTts';
@@ -36,7 +36,6 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
   level, emoji, partnerName, partnerCode, title, description, colors, myTypeCode, myTypeName,
 }) => {
   const { getLoveTypes } = useLanguage();
-  const premium = usePremium();
   const LOVE_TYPES = getLoveTypes();
   const partnerType = LOVE_TYPES[partnerCode];
 
@@ -54,16 +53,12 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
         <p dangerouslySetInnerHTML={{ __html: getSummaryFromDescription(partnerType.description).replace(/\n/g, '<br />') }} />
       </div>
       <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
-      {premium ? (
-        <AiCompatibility
-          typeCode={myTypeCode}
-          typeName={myTypeName}
-          partnerCode={partnerCode}
-          partnerName={partnerName}
-        />
-      ) : (
-        <PremiumLock />
-      )}
+      <AiCompatibility
+        typeCode={myTypeCode}
+        typeName={myTypeName}
+        partnerCode={partnerCode}
+        partnerName={partnerName}
+      />
     </div>
   );
 };
@@ -73,7 +68,7 @@ const ResultScreen: React.FC = () => {
   const navigate = useNavigate();
   const { t, getLoveTypes, language } = useLanguage();
   const { speaking, toggle } = useTts();
-  const premium = usePremium();
+  const paid = usePaid();
   const LOVE_TYPES = getLoveTypes();
 
   const result = useMemo(() => {
@@ -97,6 +92,22 @@ const ResultScreen: React.FC = () => {
         <p className="mt-4 text-muted-foreground">{t('result_not_found_desc')}</p>
         <button onClick={() => navigate('/')} className="mt-6 px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-full hover:bg-primary/90 transition">
           {t('result_back_to_start')}
+        </button>
+      </div>
+    );
+  }
+
+  if (!paid) {
+    return (
+      <div className="text-center py-10">
+        <div className="text-6xl mb-4">🔒</div>
+        <h2 className="text-2xl font-bold text-foreground">{t('result_paywall_title')}</h2>
+        <p className="mt-3 text-muted-foreground max-w-sm mx-auto">{t('result_paywall_desc')}</p>
+        <button
+          onClick={() => navigate('/payment')}
+          className="mt-8 px-10 py-4 bg-primary text-primary-foreground font-bold text-lg rounded-full hover:opacity-90 transition shadow-lg"
+        >
+          {t('result_paywall_btn')}
         </button>
       </div>
     );
@@ -131,19 +142,6 @@ const ResultScreen: React.FC = () => {
       </div>
 
       <DimensionBars />
-
-      {!premium && (
-        <button
-          onClick={() => navigate('/payment')}
-          className="w-full my-6 p-5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white text-left shadow-lg hover:opacity-90 transition"
-        >
-          <span className="block text-lg font-extrabold">👑 {t('premium_lock_title')}</span>
-          <span className="block text-sm mt-1 opacity-90">{t('premium_lock_desc')}</span>
-          <span className="inline-block mt-3 px-4 py-1.5 bg-white/20 rounded-full text-sm font-bold">
-            {t('premium_lock_cta')}
-          </span>
-        </button>
-      )}
 
       <p className="font-semibold text-primary">{result.title}</p>
       <h2 className="text-3xl md:text-4xl font-extrabold text-foreground my-2">{result.name} ({result.code})</h2>
@@ -182,15 +180,11 @@ const ResultScreen: React.FC = () => {
       </div>
 
       {/* AI Deep Analysis */}
-      {premium ? (
-        <AiAnalysis
-          typeCode={result.code}
-          typeName={result.name}
-          typeDescription={result.description}
-        />
-      ) : (
-        <PremiumLock />
-      )}
+      <AiAnalysis
+        typeCode={result.code}
+        typeName={result.name}
+        typeDescription={result.description}
+      />
 
       <ShareCard />
 
@@ -220,11 +214,7 @@ const ResultScreen: React.FC = () => {
       </div>
 
       {/* AI Chatbot */}
-      {premium ? (
-        <AiChatbot typeCode={result.code} typeName={result.name} />
-      ) : (
-        <PremiumLock />
-      )}
+      <AiChatbot typeCode={result.code} typeName={result.name} />
     </div>
   );
 };

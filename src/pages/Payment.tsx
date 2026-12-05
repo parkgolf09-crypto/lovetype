@@ -2,25 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, CreditCard, Shield, Check, Loader2 } from 'lucide-react';
 import { useLanguage } from '../love-test/context/LanguageContext';
-import { fetchProduct, hasPremium, isIapSupported, purchasePremium } from '../love-test/lib/iap';
-import { usePremium } from '../love-test/components/PremiumLock';
+import { fetchProduct, isIapSupported, purchaseProduct } from '../love-test/lib/iap';
+import { usePaid } from '../love-test/hooks/usePaid';
 
 const Payment: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const premium = usePremium();
-  const [testDone, setTestDone] = useState(false);
+  const paid = usePaid();
   const [product, setProduct] = useState<{ displayName: string; displayAmount: string; description: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [purchasing, setPurchasing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      setTestDone(!!sessionStorage.getItem('love_scores'));
-    } catch {
-      setTestDone(false);
-    }
     let alive = true;
     fetchProduct().then((p) => {
       if (!alive) return;
@@ -35,10 +29,10 @@ const Payment: React.FC = () => {
   const name = product?.displayName || t('payment_plan_premium');
 
   const handlePayment = async () => {
-    if (purchasing || premium) return;
+    if (purchasing || paid) return;
     setPurchasing(true);
     setNotice(null);
-    const result = await purchasePremium();
+    const result = await purchaseProduct();
     setPurchasing(false);
     if (result === 'success') {
       setNotice(t('payment_success_notice'));
@@ -65,19 +59,7 @@ const Payment: React.FC = () => {
         <h1 className="text-2xl md:text-3xl font-bold mb-2 text-center">💳 {t('payment_title')}</h1>
         <p className="text-muted-foreground text-center mb-8 text-sm">{t('payment_subtitle')}</p>
 
-        {!premium && !testDone && (
-          <div className="w-full text-left p-5 rounded-xl border border-border bg-card mb-6">
-            <p className="text-sm text-muted-foreground mb-4">{t('payment_need_test')}</p>
-            <button
-              onClick={() => navigate('/')}
-              className="px-6 py-3 bg-primary text-primary-foreground font-bold rounded-full hover:opacity-90 transition"
-            >
-              {t('result_back_to_start')}
-            </button>
-          </div>
-        )}
-
-        <div className={`w-full text-left p-5 rounded-xl border-2 border-primary bg-primary/5 shadow-md relative ${!premium && !testDone ? 'opacity-50 pointer-events-none' : ''}`}>
+        <div className="w-full text-left p-5 rounded-xl border-2 border-primary bg-primary/5 shadow-md relative">
           <span className="absolute -top-3 right-4 px-3 py-0.5 bg-primary text-primary-foreground text-xs font-bold rounded-full">
             {t('payment_recommended')}
           </span>
@@ -98,14 +80,14 @@ const Payment: React.FC = () => {
           </ul>
         </div>
 
-        {premium ? (
+        {paid ? (
           <div className="w-full mt-8 py-4 rounded-xl bg-primary/10 text-primary font-bold text-lg text-center">
             ✓ {t('payment_owned_notice')}
           </div>
         ) : (
           <button
             onClick={handlePayment}
-            disabled={purchasing || !supported || (!testDone && !premium)}
+            disabled={purchasing || !supported}
             className="w-full mt-8 py-4 bg-primary text-primary-foreground font-bold text-lg rounded-xl hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {purchasing ? <Loader2 size={20} className="animate-spin" /> : <CreditCard size={20} />}
@@ -114,7 +96,7 @@ const Payment: React.FC = () => {
         )}
 
         {notice && <p className="mt-4 text-center text-sm text-primary">{notice}</p>}
-        {!supported && !premium && (
+        {!supported && !paid && (
           <p className="mt-4 text-center text-xs text-muted-foreground">{t('payment_unavailable_notice')}</p>
         )}
 

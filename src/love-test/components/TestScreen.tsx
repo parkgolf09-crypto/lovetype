@@ -5,12 +5,14 @@ import ProgressBar from './ProgressBar';
 import { useLanguage } from '../context/LanguageContext';
 import { getQuestionFallbackImage } from '../imageFallbacks';
 import { QUESTION_TAROT } from '../tarot';
+import { purchaseProduct } from '../lib/iap';
 
 const TestScreen: React.FC = () => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [paying, setPaying] = useState(false);
   const [scores, setScores] = useState<Scores>({ E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 });
   const navigate = useNavigate();
-  const { getQuestions, language } = useLanguage();
+  const { t, getQuestions, language } = useLanguage();
   const QUESTIONS = getQuestions();
 
   const handleAnswerClick = (value: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P') => {
@@ -26,7 +28,15 @@ const TestScreen: React.FC = () => {
       type += newScores.T >= newScores.F ? 'T' : 'F';
       type += newScores.J >= newScores.P ? 'J' : 'P';
       try { sessionStorage.setItem('love_scores', JSON.stringify(newScores)); } catch { /* ignore */ }
-      navigate(`/result/${type}`);
+      setPaying(true);
+      purchaseProduct().then((r) => {
+        setPaying(false);
+        if (r === 'success') {
+          navigate(`/result/${type}`);
+        } else {
+          navigate('/payment');
+        }
+      });
     }
   };
 
@@ -61,15 +71,18 @@ const TestScreen: React.FC = () => {
         <p className="text-lg md:text-xl font-semibold text-foreground">{currentQuestion.text}</p>
       </div>
       <div className="w-full space-y-4">
+        {paying && <p className="text-center text-sm text-primary font-semibold">{t('payment_purchasing')}</p>}
         <button
+          disabled={paying}
           onClick={() => handleAnswerClick(currentQuestion.choices.A.value)}
-          className="w-full p-4 text-left bg-background rounded-lg border-2 border-border hover:bg-accent hover:border-primary/40 transition-all duration-200"
+          className="w-full p-4 text-left bg-background rounded-lg border-2 border-border hover:bg-accent hover:border-primary/40 transition-all duration-200 disabled:opacity-50"
         >
           {currentQuestion.choices.A.text}
         </button>
         <button
+          disabled={paying}
           onClick={() => handleAnswerClick(currentQuestion.choices.B.value)}
-          className="w-full p-4 text-left bg-background rounded-lg border-2 border-border hover:bg-secondary hover:border-secondary-foreground/20 transition-all duration-200"
+          className="w-full p-4 text-left bg-background rounded-lg border-2 border-border hover:bg-secondary hover:border-secondary-foreground/20 transition-all duration-200 disabled:opacity-50"
         >
           {currentQuestion.choices.B.text}
         </button>

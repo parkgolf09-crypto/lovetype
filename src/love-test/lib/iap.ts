@@ -1,9 +1,9 @@
 import { IAP } from '@apps-in-toss/web-framework';
 
-export const PREMIUM_SKU = 'premium_report';
-const PREMIUM_KEY = 'love_type_premium';
-const PREMIUM_ORDERS_KEY = 'love_type_premium_orders';
-const PREMIUM_EVENT = 'love-premium-changed';
+export const PRODUCT_SKU = 'love_test_result';
+const PAID_KEY = 'love_type_paid';
+const ORDERS_KEY = 'love_type_paid_orders';
+const PAID_EVENT = 'love-paid-changed';
 
 export function isIapSupported(): boolean {
   try {
@@ -13,47 +13,47 @@ export function isIapSupported(): boolean {
   }
 }
 
-export function hasPremium(): boolean {
+export function hasPaid(): boolean {
   try {
-    return !!localStorage.getItem(PREMIUM_KEY);
+    return !!localStorage.getItem(PAID_KEY);
   } catch {
     return false;
   }
 }
 
-export function grantPremium(orderId?: string): void {
+export function grantPaid(orderId?: string): void {
   try {
-    localStorage.setItem(PREMIUM_KEY, orderId || 'owned');
+    localStorage.setItem(PAID_KEY, orderId || 'owned');
     if (orderId) {
-      const orders = JSON.parse(localStorage.getItem(PREMIUM_ORDERS_KEY) || '[]');
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
       if (!orders.includes(orderId)) {
         orders.push(orderId);
-        localStorage.setItem(PREMIUM_ORDERS_KEY, JSON.stringify(orders));
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
       }
     }
   } catch {
     /* ignore */
   }
-  window.dispatchEvent(new Event(PREMIUM_EVENT));
+  window.dispatchEvent(new Event(PAID_EVENT));
 }
 
-export function subscribePremium(cb: () => void): () => void {
-  window.addEventListener(PREMIUM_EVENT, cb);
-  return () => window.removeEventListener(PREMIUM_EVENT, cb);
+export function subscribePaid(cb: () => void): () => void {
+  window.addEventListener(PAID_EVENT, cb);
+  return () => window.removeEventListener(PAID_EVENT, cb);
 }
 
 export type PurchaseResult = 'success' | 'cancelled' | 'failed' | 'unsupported';
 
-export async function purchasePremium(): Promise<PurchaseResult> {
+export async function purchaseProduct(): Promise<PurchaseResult> {
   if (!isIapSupported()) return 'unsupported';
   return new Promise((resolve) => {
     let cleanup: (() => void) | undefined;
     try {
       cleanup = IAP.createOneTimePurchaseOrder({
         options: {
-          sku: PREMIUM_SKU,
+          sku: PRODUCT_SKU,
           processProductGrant: async ({ orderId }) => {
-            grantPremium(orderId);
+            grantPaid(orderId);
             return true;
           },
         },
@@ -78,7 +78,7 @@ export async function fetchProduct() {
   if (!isIapSupported()) return null;
   try {
     const res = await IAP.getProductItemList();
-    return res.products.find((p) => p.sku === PREMIUM_SKU) || res.products[0] || null;
+    return res.products.find((p) => p.sku === PRODUCT_SKU) || res.products[0] || null;
   } catch {
     return null;
   }
@@ -90,7 +90,7 @@ export async function recoverPendingOrders(): Promise<void> {
     const res = await IAP.getPendingOrders();
     for (const order of res.orders || []) {
       try {
-        grantPremium(order.orderId);
+        grantPaid(order.orderId);
         if (IAP.completeProductGrant.isSupported()) {
           await IAP.completeProductGrant({ params: { orderId: order.orderId } });
         }
