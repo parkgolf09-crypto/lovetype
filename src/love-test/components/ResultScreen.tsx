@@ -8,6 +8,7 @@ import { getTypeFallbackImage } from '../imageFallbacks';
 import AiAnalysis from './AiAnalysis';
 import AiChatbot from './AiChatbot';
 import AiCompatibility from './AiCompatibility';
+import PremiumLock, { usePremium } from './PremiumLock';
 import { useTts } from '../hooks/useTts';
 
 interface CompatibilityCardProps {
@@ -33,6 +34,7 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
   level, emoji, partnerName, partnerCode, title, description, colors, myTypeCode, myTypeName,
 }) => {
   const { getLoveTypes } = useLanguage();
+  const premium = usePremium();
   const LOVE_TYPES = getLoveTypes();
   const partnerType = LOVE_TYPES[partnerCode];
 
@@ -50,12 +52,16 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
         <p dangerouslySetInnerHTML={{ __html: getSummaryFromDescription(partnerType.description).replace(/\n/g, '<br />') }} />
       </div>
       <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
-      <AiCompatibility
-        typeCode={myTypeCode}
-        typeName={myTypeName}
-        partnerCode={partnerCode}
-        partnerName={partnerName}
-      />
+      {premium ? (
+        <AiCompatibility
+          typeCode={myTypeCode}
+          typeName={myTypeName}
+          partnerCode={partnerCode}
+          partnerName={partnerName}
+        />
+      ) : (
+        <PremiumLock />
+      )}
     </div>
   );
 };
@@ -67,6 +73,7 @@ const ResultScreen: React.FC = () => {
   const [imageError, setImageError] = useState(false);
   const { t, getLoveTypes } = useLanguage();
   const { speaking, toggle } = useTts();
+  const premium = usePremium();
   const LOVE_TYPES = getLoveTypes();
 
   const result = useMemo(() => {
@@ -164,11 +171,15 @@ const ResultScreen: React.FC = () => {
       </div>
 
       {/* AI Deep Analysis */}
-      <AiAnalysis
-        typeCode={result.code}
-        typeName={result.name}
-        typeDescription={result.description}
-      />
+      {premium ? (
+        <AiAnalysis
+          typeCode={result.code}
+          typeName={result.name}
+          typeDescription={result.description}
+        />
+      ) : (
+        <PremiumLock />
+      )}
 
       <ShareCard />
 
@@ -198,7 +209,11 @@ const ResultScreen: React.FC = () => {
       </div>
 
       {/* AI Chatbot */}
-      <AiChatbot typeCode={result.code} typeName={result.name} />
+      {premium ? (
+        <AiChatbot typeCode={result.code} typeName={result.name} />
+      ) : (
+        <PremiumLock />
+      )}
     </div>
   );
 };

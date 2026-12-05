@@ -16,6 +16,8 @@ import Payment from "./pages/Payment";
 import RefundPolicy from "./pages/RefundPolicy";
 import Terms from "./pages/Terms";
 import Support from "./pages/Support";
+import { recoverPendingOrders } from "./love-test/lib/iap";
+import { useEffect } from "react";
 
 const queryClient = new QueryClient();
 
@@ -43,7 +45,12 @@ const LandingPage = () => (
   </div>
 );
 
-const App = () => (
+const App = () => {
+  useEffect(() => {
+    recoverPendingOrders();
+  }, []);
+
+  return (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
@@ -66,6 +73,7 @@ const App = () => (
       </LanguageProvider>
     </TooltipProvider>
   </QueryClientProvider>
-);
+  );
+};
 
 export default App;
