@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Scores } from '../types';
 import ProgressBar from './ProgressBar';
@@ -11,13 +11,6 @@ const TestScreen: React.FC = () => {
   const navigate = useNavigate();
   const { getQuestions } = useLanguage();
   const QUESTIONS = getQuestions();
-  const [isImageLoading, setIsImageLoading] = useState(true);
-  const [imageError, setImageError] = useState(false);
-
-  useEffect(() => {
-    setIsImageLoading(true);
-    setImageError(false);
-  }, [currentQuestionIndex]);
 
   const handleAnswerClick = (value: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P') => {
     const newScores = { ...scores, [value]: scores[value] + 1 };
@@ -31,6 +24,7 @@ const TestScreen: React.FC = () => {
       type += newScores.S >= newScores.N ? 'S' : 'N';
       type += newScores.T >= newScores.F ? 'T' : 'F';
       type += newScores.J >= newScores.P ? 'J' : 'P';
+      try { sessionStorage.setItem('love_scores', JSON.stringify(newScores)); } catch { /* ignore */ }
       navigate(`/result/${type}`);
     }
   };
@@ -45,18 +39,11 @@ const TestScreen: React.FC = () => {
     <div className="flex flex-col items-center justify-between h-full min-h-[550px]">
       <ProgressBar progress={progress} />
 
-      <div className="relative my-6 w-40 h-40 rounded-lg shadow-lg flex items-center justify-center overflow-hidden">
-        {isImageLoading && !imageError && (
-          <div className="absolute inset-0 bg-muted animate-pulse rounded-lg" />
-        )}
+      <div className="relative my-6 w-40 h-40 rounded-lg shadow-lg overflow-hidden">
         <img
-          key={currentQuestion.id}
-          src={imageError ? fallbackImage : currentQuestion.imageUrl}
-          onLoad={() => setIsImageLoading(false)}
-          onError={() => { setIsImageLoading(false); setImageError(true); }}
+          src={fallbackImage}
           alt="Question illustration"
-          className={`w-full h-full object-cover transition-opacity duration-500 ${isImageLoading && !imageError ? 'opacity-0' : 'opacity-100'}`}
-          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
         />
       </div>
 

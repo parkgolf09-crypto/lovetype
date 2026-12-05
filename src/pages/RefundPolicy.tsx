@@ -34,6 +34,7 @@ const RefundPolicy: React.FC = () => {
           <div>
             <h2 className="text-lg font-bold mb-2">{t('refund_how_title')}</h2>
             <p className="text-muted-foreground">{t('refund_how_desc')}</p>
+            <p className="mt-2 text-muted-foreground">{t('refund_iap_note')}</p>
             <p className="mt-2">
               📧 <a href="mailto:kimfaraim@gmail.com" className="text-primary underline">kimfaraim@gmail.com</a>
             </p>

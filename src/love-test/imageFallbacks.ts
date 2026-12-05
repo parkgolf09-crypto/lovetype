@@ -1,5 +1,5 @@
-// Stable emoji-based image placeholders for love test
-// Replaces unreliable pollinations.ai URLs
+// Tarot-style SVG card images for love test
+// Code-generated data URLs: instant load, unique per question/type, no external requests
 
 const QUESTION_EMOJIS = [
   '🏠', // Q1: staying home vs going out
@@ -23,46 +23,80 @@ const TYPE_EMOJIS: Record<string, string> = {
   ESTJ: '👔', ESFJ: '🤝', ENFJ: '🌟', ENTJ: '👑',
 };
 
-const TYPE_COLORS: Record<string, [string, string]> = {
-  ISTJ: ['#4A90D9', '#2C5F8A'], ISFJ: ['#7BC47F', '#3D8B40'],
-  INFJ: ['#9B6EC6', '#6B3FA0'], INTJ: ['#5C6BC0', '#303F9F'],
-  ISTP: ['#78909C', '#455A64'], ISFP: ['#F48FB1', '#E91E63'],
-  INFP: ['#CE93D8', '#9C27B0'], INTP: ['#4DB6AC', '#00796B'],
-  ESTP: ['#FF8A65', '#E64A19'], ESFP: ['#FFD54F', '#FFA000'],
-  ENFP: ['#FFB74D', '#F57C00'], ENTP: ['#FF7043', '#D84315'],
-  ESTJ: ['#90A4AE', '#546E7A'], ESFJ: ['#81C784', '#388E3C'],
-  ENFJ: ['#FFB300', '#FF8F00'], ENTJ: ['#EF5350', '#C62828'],
-};
-
-const QUESTION_COLORS = [
-  ['#FFB3BA', '#FF6B81'], ['#BFDFFF', '#6CB4EE'], ['#FFFFBA', '#FFD700'],
-  ['#BAFFC9', '#50C878'], ['#FFD1DC', '#FF69B4'], ['#E8DAEF', '#9B59B6'],
-  ['#D5F5E3', '#2ECC71'], ['#FAD7A0', '#F39C12'], ['#F5B7B1', '#E74C3C'],
-  ['#AED6F1', '#3498DB'], ['#D2B4DE', '#8E44AD'], ['#A9DFBF', '#27AE60'],
+// [bgTop, bgBottom, accent] — deep mystical tarot palettes
+const TAROT_PALETTES: [string, string, string][] = [
+  ['#2B1B4B', '#120A24', '#E8C872'], // violet night
+  ['#1B2A4B', '#0A1224', '#8FB8FF'], // midnight blue
+  ['#3B1B2E', '#180A14', '#FFB3C7'], // rose dusk
+  ['#0F3B33', '#051512', '#7FE0B2'], // emerald veil
+  ['#3B2A0F', '#181004', '#FFD98A'], // amber shrine
+  ['#2E1052', '#120426', '#C9A0FF'], // witching hour
+  ['#40160F', '#1C0705', '#FF9E7D'], // ember red
+  ['#0F2E4A', '#04101E', '#7DD3FC'], // frozen lake
+  ['#33200A', '#140C02', '#FBBF24'], // golden hour
+  ['#1E1040', '#0B0518', '#A78BFA'], // nebula
+  ['#401B33', '#1C0812', '#F0ABFC'], // orchid dream
+  ['#0C3A2D', '#041510', '#34D399'], // forest spirit
+  ['#2A1A3E', '#110A1C', '#93C5FD'], // silver moon
+  ['#3D1220', '#1A060D', '#FDA4AF'], // crimson rose
+  ['#123B4A', '#051720', '#67E8F9'], // tide pool
+  ['#241A08', '#0E0902', '#FCD34D'], // desert sun
 ];
 
-function createSvgDataUrl(emoji: string, bgColor1: string, bgColor2: string, size = 200): string {
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+function createTarotCardDataUrl(
+  emoji: string,
+  palette: [string, string, string],
+  numeral: string,
+  caption: string,
+  size = 400,
+): string {
+  const [bgTop, bgBottom, accent] = palette;
+  const stars = Array.from({ length: 14 }, (_, i) => {
+    const x = (i * 97 + 31) % size;
+    const y = (i * 53 + 17) % size;
+    const r = 0.8 + (i % 3) * 0.5;
+    const o = 0.25 + (i % 4) * 0.15;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${accent}" opacity="${o}"/>`;
+  }).join('');
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
-    <defs>
-      <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style="stop-color:${bgColor1}"/>
-        <stop offset="100%" style="stop-color:${bgColor2}"/>
-      </linearGradient>
-    </defs>
-    <rect width="${size}" height="${size}" rx="20" fill="url(#bg)"/>
-    <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-size="${size * 0.4}">${emoji}</text>
-  </svg>`;
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:${bgTop}"/>
+      <stop offset="100%" style="stop-color:${bgBottom}"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" style="stop-color:${accent}" stop-opacity="0.35"/>
+      <stop offset="100%" style="stop-color:${accent}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="${size}" height="${size}" rx="${size * 0.06}" fill="url(#bg)"/>
+  ${stars}
+  <rect width="${size}" height="${size}" rx="${size * 0.06}" fill="url(#glow)"/>
+  <rect x="${size * 0.07}" y="${size * 0.07}" width="${size * 0.86}" height="${size * 0.86}" rx="${size * 0.04}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.8"/>
+  <rect x="${size * 0.105}" y="${size * 0.105}" width="${size * 0.79}" height="${size * 0.79}" rx="${size * 0.03}" fill="none" stroke="${accent}" stroke-width="1" opacity="0.35"/>
+  <text x="50%" y="17%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.075}" letter-spacing="4">✦</text>
+  <text x="50%" y="13.5%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.11}" font-weight="bold" letter-spacing="3">${numeral}</text>
+  <text x="50%" y="60%" text-anchor="middle" dominant-baseline="middle" font-size="${size * 0.34}">${emoji}</text>
+  <text x="50%" y="82%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.055}" letter-spacing="5" opacity="0.9">${caption}</text>
+  <text x="50%" y="90%" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="${size * 0.045}" letter-spacing="3" opacity="0.6">✦ ✦ ✦</text>
+</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
 export function getQuestionFallbackImage(questionIndex: number): string {
   const emoji = QUESTION_EMOJIS[questionIndex] || '❓';
-  const [c1, c2] = QUESTION_COLORS[questionIndex % QUESTION_COLORS.length];
-  return createSvgDataUrl(emoji, c1, c2);
+  const palette = TAROT_PALETTES[questionIndex % TAROT_PALETTES.length];
+  const numeral = ROMAN[questionIndex] || `${questionIndex + 1}`;
+  return createTarotCardDataUrl(emoji, palette, numeral, 'LOVE TYPE', 400);
 }
 
 export function getTypeFallbackImage(typeCode: string): string {
+  const codes = Object.keys(TYPE_EMOJIS);
+  const idx = Math.max(0, codes.indexOf(typeCode));
   const emoji = TYPE_EMOJIS[typeCode] || '💕';
-  const [c1, c2] = TYPE_COLORS[typeCode] || ['#FFB3BA', '#FF6B81'];
-  return createSvgDataUrl(emoji, c1, c2, 300);
+  const palette = TAROT_PALETTES[idx % TAROT_PALETTES.length];
+  return createTarotCardDataUrl(emoji, palette, typeCode, 'LOVE TYPE', 600);
 }

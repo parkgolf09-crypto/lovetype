@@ -16,6 +16,7 @@ import Payment from "./pages/Payment";
 import RefundPolicy from "./pages/RefundPolicy";
 import Terms from "./pages/Terms";
 import Support from "./pages/Support";
+import Privacy from "./pages/Privacy";
 import { recoverPendingOrders } from "./love-test/lib/iap";
 import { useEffect } from "react";
 
@@ -67,6 +68,7 @@ const App = () => {
             <Route path="/refund" element={<RefundPolicy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/support" element={<Support />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </HashRouter>

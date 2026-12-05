@@ -26,6 +26,7 @@ const HeroSection: React.FC = () => {
     { label: t('nav_payment'), path: '/payment' },
     { label: t('nav_refund'), path: '/refund' },
     { label: t('nav_terms'), path: '/terms' },
+    { label: t('nav_privacy'), path: '/privacy' },
     { label: t('nav_support'), path: '/support' },
   ];
 

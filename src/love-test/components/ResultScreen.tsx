@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ShareCard from './ShareCard';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,6 +9,7 @@ import AiAnalysis from './AiAnalysis';
 import AiChatbot from './AiChatbot';
 import AiCompatibility from './AiCompatibility';
 import PremiumLock, { usePremium } from './PremiumLock';
+import DimensionBars from './DimensionBars';
 import { useTts } from '../hooks/useTts';
 
 interface CompatibilityCardProps {
@@ -69,8 +70,6 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
 const ResultScreen: React.FC = () => {
   const { typeCode } = useParams<{ typeCode: string }>();
   const navigate = useNavigate();
-  const [isImageLoading, setIsImageLoading] = useState(true);
-  const [imageError, setImageError] = useState(false);
   const { t, getLoveTypes } = useLanguage();
   const { speaking, toggle } = useTts();
   const premium = usePremium();
@@ -81,13 +80,6 @@ const ResultScreen: React.FC = () => {
     if (!code || !LOVE_TYPES[code]) return null;
     return LOVE_TYPES[code];
   }, [typeCode, LOVE_TYPES]);
-
-  const resultCode = result?.code || '';
-
-  useEffect(() => {
-    setIsImageLoading(true);
-    setImageError(false);
-  }, [resultCode]);
 
   const { summary, details } = useMemo(() => {
     if (!result?.description) return { summary: '', details: [] };
@@ -135,21 +127,16 @@ const ResultScreen: React.FC = () => {
         </div>
       </div>
 
+      <DimensionBars />
+
       <p className="font-semibold text-primary">{result.title}</p>
       <h2 className="text-3xl md:text-4xl font-extrabold text-foreground my-2">{result.name} ({result.code})</h2>
 
-      <div className="relative w-48 h-48 mx-auto my-6 rounded-full shadow-2xl border-4 border-background flex items-center justify-center overflow-hidden">
-        {isImageLoading && !imageError && (
-          <div className="absolute inset-0 bg-muted animate-pulse" />
-        )}
+      <div className="relative w-48 h-48 mx-auto my-6 rounded-full shadow-2xl border-4 border-background overflow-hidden">
         <img
-          key={result.code}
-          src={imageError ? fallbackImage : result.imageUrl}
-          onLoad={() => setIsImageLoading(false)}
-          onError={() => { setIsImageLoading(false); setImageError(true); }}
+          src={fallbackImage}
           alt={result.name}
-          className={`w-full h-full object-cover transition-opacity duration-500 ${isImageLoading && !imageError ? 'opacity-0' : 'opacity-100'}`}
-          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover"
         />
       </div>
 
