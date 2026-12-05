@@ -4,6 +4,7 @@ import { Scores } from '../types';
 import ProgressBar from './ProgressBar';
 import { useLanguage } from '../context/LanguageContext';
 import { getQuestionFallbackImage } from '../imageFallbacks';
+import { QUESTION_TAROT } from '../tarot';
 
 const TestScreen: React.FC = () => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -31,7 +32,9 @@ const TestScreen: React.FC = () => {
 
   const currentQuestion = QUESTIONS[currentQuestionIndex];
   const progress = ((currentQuestionIndex) / QUESTIONS.length) * 100;
-  const fallbackImage = getQuestionFallbackImage(currentQuestionIndex, language);
+  const fallbackImage = getQuestionFallbackImage(currentQuestionIndex);
+  const tarotCard = QUESTION_TAROT[currentQuestionIndex];
+  const tarotMeaning = tarotCard ? (language === 'ko' ? tarotCard.meaning.ko : tarotCard.meaning.en) : '';
 
   if (!currentQuestion) return null;
 
@@ -39,13 +42,20 @@ const TestScreen: React.FC = () => {
     <div className="flex flex-col items-center justify-between h-full min-h-[550px]">
       <ProgressBar progress={progress} />
 
-      <div className="relative my-6 w-40 h-40 rounded-lg shadow-lg overflow-hidden">
+      <div className="relative my-6 w-36 h-64 rounded-lg shadow-lg overflow-hidden tarot-float tarot-glow">
         <img
           src={fallbackImage}
-          alt="Question illustration"
+          alt={tarotCard?.name || 'Tarot card'}
           className="w-full h-full object-cover"
         />
       </div>
+      {tarotCard && (
+        <p className="mb-4 text-xs text-muted-foreground">
+          <span className="font-semibold text-primary">🂡 {tarotCard.name}</span>
+          {' · '}{tarotCard.keywords}
+          <span className="block mt-1 text-muted-foreground/80">{tarotMeaning}</span>
+        </p>
+      )}
 
       <div className="text-center mb-4">
         <p className="text-lg md:text-xl font-semibold text-foreground">{currentQuestion.text}</p>

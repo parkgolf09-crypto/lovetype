@@ -195,3 +195,19 @@
     border: 1px solid hsl(0 0% 100% / 0.3);
   }
 }
+
+/* Tarot card float animation */
+@keyframes tarot-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+.tarot-float {
+  animation: tarot-float 4s ease-in-out infinite;
+}
+@keyframes tarot-glow {
+  0%, 100% { box-shadow: 0 10px 30px rgba(232, 200, 114, 0.25); }
+  50% { box-shadow: 0 14px 40px rgba(232, 200, 114, 0.5); }
+}
+.tarot-glow {
+  animation: tarot-glow 3.5s ease-in-out infinite;
+}

@@ -7,9 +7,9 @@ import { getTypeFallbackImage } from '../imageFallbacks';
 
 const StartScreen: React.FC = () => {
   const navigate = useNavigate();
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
-  const heroImage = getTypeFallbackImage('ENFP', language);
+  const heroImage = getTypeFallbackImage('ENFP');
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[70vh] relative">
@@ -43,10 +43,10 @@ const StartScreen: React.FC = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative mb-8"
       >
-        <div className="w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden shadow-2xl border-4 border-primary/20 animate-pulse-glow">
+        <div className="w-36 h-64 rounded-xl overflow-hidden shadow-2xl border-4 border-amber-200/60 animate-pulse-glow tarot-float">
           <img
             src={heroImage}
-            alt="love icon"
+            alt="The Fool tarot card"
             className="w-full h-full object-cover"
           />
         </div>

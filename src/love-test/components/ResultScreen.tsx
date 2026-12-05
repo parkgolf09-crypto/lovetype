@@ -10,6 +10,7 @@ import AiChatbot from './AiChatbot';
 import AiCompatibility from './AiCompatibility';
 import PremiumLock, { usePremium } from './PremiumLock';
 import DimensionBars from './DimensionBars';
+import { TYPE_TAROT } from '../tarot';
 import { useTts } from '../hooks/useTts';
 
 interface CompatibilityCardProps {
@@ -101,7 +102,9 @@ const ResultScreen: React.FC = () => {
     );
   }
 
-  const fallbackImage = getTypeFallbackImage(result.code, language);
+  const fallbackImage = getTypeFallbackImage(result.code);
+  const tarotCard = TYPE_TAROT[result.code];
+  const tarotMeaning = tarotCard ? (language === 'ko' ? tarotCard.meaning.ko : tarotCard.meaning.en) : '';
   const { best, good, soSo, challenge } = result.compatibility;
 
   const compatLevels = {
@@ -145,13 +148,21 @@ const ResultScreen: React.FC = () => {
       <p className="font-semibold text-primary">{result.title}</p>
       <h2 className="text-3xl md:text-4xl font-extrabold text-foreground my-2">{result.name} ({result.code})</h2>
 
-      <div className="relative w-48 h-48 mx-auto my-6 rounded-full shadow-2xl border-4 border-background overflow-hidden">
+      <div className="relative w-40 h-72 mx-auto my-6 rounded-xl shadow-2xl border-4 border-amber-200/60 overflow-hidden tarot-float tarot-glow">
         <img
           src={fallbackImage}
-          alt={result.name}
+          alt={tarotCard?.name || result.name}
           className="w-full h-full object-cover"
         />
       </div>
+      {tarotCard && (
+        <p className="mb-4 text-xs text-muted-foreground">
+          <span className="font-semibold text-primary">🂡 {tarotCard.name}</span>
+          {' · '}{tarotCard.keywords}
+          <span className="block mt-1 text-muted-foreground/80">{tarotMeaning}</span>
+          <span className="block mt-1 text-[10px] text-muted-foreground/50">Card images: Rider-Waite-Smith · CC BY 4.0</span>
+        </p>
+      )}
 
       <div className="my-8 text-left space-y-4">
         <h2 className="text-2xl font-bold text-center text-foreground mb-4">{t('compat_report_title')}</h2>
