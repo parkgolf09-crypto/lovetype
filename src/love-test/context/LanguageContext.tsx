@@ -14,18 +14,31 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const LANG_KEY = 'love_lang';
+
 const getInitialLanguage = (): Language => {
-  if (typeof navigator !== 'undefined') {
-    const browserLang = navigator.language.split('-')[0];
-    if (Object.keys(translations).includes(browserLang)) {
-      return browserLang as Language;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved && Object.keys(translations).includes(saved)) {
+      return saved as Language;
     }
+  } catch {
+    /* ignore */
   }
   return 'ko';
 };
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      /* ignore */
+    }
+  };
 
   const t = (key: string): string => {
     return translations[language]?.ui[key] || translations['ko'].ui[key] || key;

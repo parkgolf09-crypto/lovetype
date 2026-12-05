@@ -47,6 +47,7 @@ const StartScreen: React.FC = () => {
           <img
             src={heroImage}
             alt="The Fool tarot card"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
         </div>

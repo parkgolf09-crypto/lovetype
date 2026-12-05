@@ -1,17 +1,18 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, lazy, Suspense } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ShareCard from './ShareCard';
 import { useLanguage } from '../context/LanguageContext';
 import { getSummaryFromDescription } from '../constants';
 import { LoveType } from '../types';
 import { getTypeFallbackImage } from '../imageFallbacks';
-import AiAnalysis from './AiAnalysis';
-import AiChatbot from './AiChatbot';
-import AiCompatibility from './AiCompatibility';
 import { usePaid } from '../hooks/usePaid';
 import DimensionBars from './DimensionBars';
 import { TYPE_TAROT } from '../tarot';
 import { useTts } from '../hooks/useTts';
+
+const AiAnalysis = lazy(() => import('./AiAnalysis'));
+const AiChatbot = lazy(() => import('./AiChatbot'));
+const AiCompatibility = lazy(() => import('./AiCompatibility'));
 
 interface CompatibilityCardProps {
   level: string;
@@ -53,12 +54,14 @@ const CompatibilityCard: React.FC<CompatibilityCardProps> = ({
         <p dangerouslySetInnerHTML={{ __html: getSummaryFromDescription(partnerType.description).replace(/\n/g, '<br />') }} />
       </div>
       <p className="text-sm mt-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: description.replace(/\n/g, '<br />') }} />
-      <AiCompatibility
-        typeCode={myTypeCode}
-        typeName={myTypeName}
-        partnerCode={partnerCode}
-        partnerName={partnerName}
-      />
+      <Suspense fallback={null}>
+        <AiCompatibility
+          typeCode={myTypeCode}
+          typeName={myTypeName}
+          partnerCode={partnerCode}
+          partnerName={partnerName}
+        />
+      </Suspense>
     </div>
   );
 };
@@ -180,11 +183,13 @@ const ResultScreen: React.FC = () => {
       </div>
 
       {/* AI Deep Analysis */}
-      <AiAnalysis
-        typeCode={result.code}
-        typeName={result.name}
-        typeDescription={result.description}
-      />
+      <Suspense fallback={null}>
+        <AiAnalysis
+          typeCode={result.code}
+          typeName={result.name}
+          typeDescription={result.description}
+        />
+      </Suspense>
 
       <ShareCard />
 
@@ -214,7 +219,9 @@ const ResultScreen: React.FC = () => {
       </div>
 
       {/* AI Chatbot */}
-      <AiChatbot typeCode={result.code} typeName={result.name} />
+      <Suspense fallback={null}>
+        <AiChatbot typeCode={result.code} typeName={result.name} />
+      </Suspense>
     </div>
   );
 };

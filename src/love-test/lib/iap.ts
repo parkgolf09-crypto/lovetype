@@ -1,6 +1,6 @@
 import { IAP } from '@apps-in-toss/web-framework';
 
-export const PRODUCT_SKU = 'love_test_result';
+export const PRODUCT_SKU = 'ait.0000112917.b37906a8.fe71f3aec1.6473257185';
 const PAID_KEY = 'love_type_paid';
 const ORDERS_KEY = 'love_type_paid_orders';
 const PAID_EVENT = 'love-paid-changed';
@@ -64,7 +64,12 @@ export async function purchaseProduct(): Promise<PurchaseResult> {
         onError: (error) => {
           cleanup?.();
           const code = (error as { code?: string })?.code;
-          resolve(code === 'USER_CANCELED' ? 'cancelled' : 'failed');
+          if (code === 'ITEM_ALREADY_OWNED') {
+            grantPaid();
+            resolve('success');
+          } else {
+            resolve(code === 'USER_CANCELED' ? 'cancelled' : 'failed');
+          }
         },
       });
     } catch (error) {

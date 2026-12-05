@@ -25,7 +25,7 @@ const Payment: React.FC = () => {
   }, []);
 
   const supported = isIapSupported();
-  const price = product?.displayAmount || '₩4,200';
+  const price = product?.displayAmount || '₩4,180';
   const name = product?.displayName || t('payment_plan_premium');
 
   const handlePayment = async () => {
