@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { shareResultMessage } from '../lib/toss';
+import { logEvent } from '../lib/toss';
 
 interface ShareCardProps {
   resultRef?: React.RefObject<HTMLDivElement>;
@@ -18,7 +20,11 @@ const ShareCard: React.FC<ShareCardProps> = ({ resultRef }) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleShare = () => {
+  const handleShare = async () => {
+    logEvent('share_click');
+    const message = `${t('share_title')}\n${t('share_text')}\n${window.location.href}`;
+    const shared = await shareResultMessage(message);
+    if (shared) return;
     if (navigator.share) {
       navigator.share({
         title: t('share_title'),
@@ -147,14 +153,12 @@ const ShareCard: React.FC<ShareCardProps> = ({ resultRef }) => {
         >
           {t('email_share')}
         </button>
-        {navigator.share && (
-          <button
-            onClick={handleShare}
-            className="px-5 py-2 text-sm bg-pink-500 text-white font-semibold rounded-full hover:bg-pink-600 transition"
-          >
-            {t('share_button')}
-          </button>
-        )}
+        <button
+          onClick={handleShare}
+          className="px-5 py-2 text-sm bg-pink-500 text-white font-semibold rounded-full hover:bg-pink-600 transition"
+        >
+          {t('share_button')}
+        </button>
       </div>
     </div>
   );

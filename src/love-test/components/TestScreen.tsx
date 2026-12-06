@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Scores } from '../types';
 import ProgressBar from './ProgressBar';
 import { useLanguage } from '../context/LanguageContext';
 import { getQuestionFallbackImage } from '../imageFallbacks';
 import { QUESTION_TAROT } from '../tarot';
-import { purchaseProduct } from '../lib/iap';
+import { purchaseProduct, hasPaid } from '../lib/iap';
+import { logEvent } from '../lib/toss';
 
 const TestScreen: React.FC = () => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -15,8 +16,14 @@ const TestScreen: React.FC = () => {
   const { t, getQuestions, language } = useLanguage();
   const QUESTIONS = getQuestions();
 
+  useEffect(() => {
+    logEvent('test_start');
+    if (hasPaid()) logEvent('test_start_paid_user');
+  }, []);
+
   const handleAnswerClick = (value: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P') => {
     const newScores = { ...scores, [value]: scores[value] + 1 };
+    logEvent('test_answer', { question: currentQuestionIndex + 1, choice: value });
 
     if (currentQuestionIndex < QUESTIONS.length - 1) {
       setScores(newScores);
@@ -27,13 +34,17 @@ const TestScreen: React.FC = () => {
       type += newScores.S >= newScores.N ? 'S' : 'N';
       type += newScores.T >= newScores.F ? 'T' : 'F';
       type += newScores.J >= newScores.P ? 'J' : 'P';
+      logEvent('test_complete', { result_type: type });
       try { sessionStorage.setItem('love_scores', JSON.stringify(newScores)); } catch { /* ignore */ }
       setPaying(true);
+      logEvent('purchase_attempt', { result_type: type });
       purchaseProduct().then((r) => {
         setPaying(false);
         if (r === 'success') {
+          logEvent('purchase_success', { result_type: type });
           navigate(`/result/${type}`);
         } else {
+          logEvent('purchase_fail', { result_type: type, reason: r });
           navigate('/payment');
         }
       });

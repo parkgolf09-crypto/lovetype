@@ -1,4 +1,4 @@
-import React, { useMemo, lazy, Suspense } from 'react';
+import React, { useMemo, useEffect, lazy, Suspense } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ShareCard from './ShareCard';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,6 +9,7 @@ import { usePaid } from '../hooks/usePaid';
 import DimensionBars from './DimensionBars';
 import { TYPE_TAROT } from '../tarot';
 import { useTts } from '../hooks/useTts';
+import { logEvent, logScreen, requestAppReview } from '../lib/toss';
 
 const AiAnalysis = lazy(() => import('./AiAnalysis'));
 const AiChatbot = lazy(() => import('./AiChatbot'));
@@ -87,6 +88,21 @@ const ResultScreen: React.FC = () => {
     const detailParts = parts.slice(1).filter(p => p.trim());
     return { summary: summaryText, details: detailParts };
   }, [result]);
+
+  useEffect(() => {
+    logScreen('result');
+    if (result) logEvent('result_view', { result_type: result.code });
+  }, [result?.code]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!paid || !result) return;
+    try {
+      if (localStorage.getItem('love_review_asked')) return;
+      localStorage.setItem('love_review_asked', '1');
+      const timer = setTimeout(requestAppReview, 3000);
+      return () => clearTimeout(timer);
+    } catch { /* ignore */ }
+  }, [paid, result?.code]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!result || !result.compatibility) {
     return (
