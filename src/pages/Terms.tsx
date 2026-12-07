@@ -1,10 +1,8 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import {} from 'lucide-react';
 import { useLanguage } from '../love-test/context/LanguageContext';
 
 const Terms: React.FC = () => {
-  const navigate = useNavigate();
   const { t } = useLanguage();
 
   const sections = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -12,14 +10,6 @@ const Terms: React.FC = () => {
   return (
     <div className="min-h-[100svh] bg-background text-foreground">
       <div className="max-w-2xl mx-auto px-4 py-8 md:py-16">
-        <button
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition mb-8"
-        >
-          <ArrowLeft size={18} />
-          {t('nav_back') || '뒤로가기'}
-        </button>
-
         <h1 className="text-2xl md:text-3xl font-bold mb-8">📋 {t('terms_title')}</h1>
 
         <div className="space-y-6 text-sm md:text-base leading-relaxed text-muted-foreground">

@@ -2,7 +2,7 @@
 // Card names follow the Rider-Waite tradition; images are public-domain RWS scans
 // served via jsdelivr from TaroSchenker/tarot-card-data (CC BY 4.0)
 
-const CDN = 'https://cdn.jsdelivr.net/gh/TaroSchenker/tarot-card-data@main/images';
+const CDN = '/tarot';
 
 export interface TarotCard {
   name: string;

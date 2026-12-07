@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { shareResultMessage } from '../lib/toss';
+import { shareResultMessage, shareResultLink } from '../lib/toss';
 import { logEvent } from '../lib/toss';
 
 interface ShareCardProps {
@@ -14,22 +14,29 @@ const ShareCard: React.FC<ShareCardProps> = ({ resultRef }) => {
   const [pdfGenerating, setPdfGenerating] = useState(false);
   const { t } = useLanguage();
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(window.location.href);
+  const getShareUrl = async (): Promise<string> => {
+    const tossLink = await shareResultLink('intoss://love-type-16', 'https://lovetype.tossquiz.com/tarot/00-TheFool.webp');
+    return tossLink || window.location.href;
+  };
+
+  const handleCopy = async () => {
+    const url = await getShareUrl();
+    navigator.clipboard.writeText(url);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleShare = async () => {
     logEvent('share_click');
-    const message = `${t('share_title')}\n${t('share_text')}\n${window.location.href}`;
+    const shareUrl = await getShareUrl();
+    const message = `${t('share_title')}\n${t('share_text')}\n${shareUrl}`;
     const shared = await shareResultMessage(message);
     if (shared) return;
     if (navigator.share) {
       navigator.share({
         title: t('share_title'),
         text: t('share_text'),
-        url: window.location.href,
+        url: shareUrl,
       }).catch(console.error);
     } else {
       handleCopy();
@@ -97,6 +104,7 @@ const ShareCard: React.FC<ShareCardProps> = ({ resultRef }) => {
 
   const handleEmailShare = async () => {
     setPdfGenerating(true);
+    const mailUrl = await getShareUrl();
     try {
       const blob = await generatePdf();
       if (blob) {
@@ -111,18 +119,18 @@ const ShareCard: React.FC<ShareCardProps> = ({ resultRef }) => {
         } else {
           // Fallback: mailto with link
           const subject = encodeURIComponent(t('share_title'));
-          const body = encodeURIComponent(`${t('share_text')}\n\n${window.location.href}`);
+          const body = encodeURIComponent(`${t('share_text')}\n\n${mailUrl}`);
           window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
         }
       } else {
         // Fallback: mailto with link
         const subject = encodeURIComponent(t('share_title'));
-        const body = encodeURIComponent(`${t('share_text')}\n\n${window.location.href}`);
+        const body = encodeURIComponent(`${t('share_text')}\n\n${mailUrl}`);
         window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
       }
     } catch {
       const subject = encodeURIComponent(t('share_title'));
-      const body = encodeURIComponent(`${t('share_text')}\n\n${window.location.href}`);
+      const body = encodeURIComponent(`${t('share_text')}\n\n${mailUrl}`);
       window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
     } finally {
       setPdfGenerating(false);

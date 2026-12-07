@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, CreditCard, Shield, Check, Loader2 } from 'lucide-react';
+import {CreditCard,Shield,Check,Loader2} from 'lucide-react';
 import { useLanguage } from '../love-test/context/LanguageContext';
 import { fetchProduct, isIapSupported, purchaseProduct } from '../love-test/lib/iap';
 import { usePaid } from '../love-test/hooks/usePaid';
@@ -48,14 +48,6 @@ const Payment: React.FC = () => {
   return (
     <div className="min-h-[100svh] bg-background text-foreground">
       <div className="max-w-2xl mx-auto px-4 py-8 md:py-16">
-        <button
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition mb-8"
-        >
-          <ArrowLeft size={18} />
-          {t('nav_back') || '뒤로가기'}
-        </button>
-
         <h1 className="text-2xl md:text-3xl font-bold mb-2 text-center">💳 {t('payment_title')}</h1>
         <p className="text-muted-foreground text-center mb-8 text-sm">{t('payment_subtitle')}</p>
 

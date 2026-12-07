@@ -14,7 +14,7 @@ description: 토스 미니앱(Apps in Toss) 마스터 스킬 — 이 프로젝�
 
 | 앱 | 콘솔 슬러그 | appName | GitHub 리포 | 로컬 폴더 | 상태 |
 |---|---|---|---|---|---|
-| 내 연애 유형은? | `love-type-16` | love-type-16 | `parkgolf09-crypto/lovetype` (= zip-unleash-run) | `Downloads\zip-unleash-run` | 검토 중 20261206-5 |
+| 내 연애 유형은? | `love-type-16` | love-type-16 | `parkgolf09-crypto/lovetype` (= zip-unleash-run) | `Downloads\zip-unleash-run` | 2차 반려(뒤로가기 중복) → 코드 수정+재빌드 완료, **검토 중이라 신규 버전 업로드 불가 — 반려/승인 후 등록** |
 | 소득세계산기 | `korean-tax-calculator` | korean-tax-calculator | `parkgolf09-crypto/tax` | `Downloads\toss-tax` | 검토 중 20261206-5 (광고제거 IAP) |
 | 관상가 김내경 | `fortunefile-whisperer` | fortunefile-whisperer | `parkgolf09-crypto/facetoss` | `Downloads\toss-facetoss` | 검토 중 12/04 |
 | 타로인사이트 | `tarot-insight` | tarot-insight | `parkgolf09-crypto/tarot` (메인) + `kimfaraim-crypto/unpack-execute` | `Downloads\toss-tarot-insight` | 검토 중 20261205-1 |
@@ -99,8 +99,7 @@ npm run toss:build   # → <appName>.ait 생성
 
 ### 네비게이션 바 (실제 반려 1순위)
 - [ ] `withBackButton` 설정과 앱 내 뒤로가기 UI 충돌 없는가
-- [ ] **인앱 뒤로가기 버튼 전면 금지** — `뒤로가기|ArrowLeft|navigate(-1)|history.back` 검색 0건 확인
-- [ ] 모달 닫기는 X 아이콘(`aria-label="닫기"`)만. 화면 전환용 "목록으로"는 OK
+- [ ] **인앱 뒤로가기 버튼 전면 금지** — `뒤로가기|ArrowLeft|navigate(-1)|history.back` 를 **src/ 전체(pages·components·love-test 등 모든 디렉터리)** 검색해서 0건 확인. 모달 닫기는 X 아이콘(`aria-label="닫기"`)만. 화면 전환용 "목록으로"는 OK. 정적 페이지(About/Terms/Privacy/Payment 등)에 특히 많이 남아있음 — 2개 앱 연속 동일 사유로 반려됨
 
 ### 수익화
 - [ ] IAP: 콘솔 상품 등록 완료 + productId = 코드 SKU 정확히 일치
@@ -268,6 +267,12 @@ if (Review.request.isSupported()) await Review.request();   // 긍정적 순간�
 |---|---|---|---|
 | 내 연애 유형은? | "앱 로고: 배경 모서리가 둥근 형태일 수 있어 확인이 필요해요." | 투명 PNG + 둥근 모서리 | 알파 없는 RGB 600×600 꽉 찬 배경 PNG (모서리 픽셀 검증) |
 | 소득세계산기 | "내비게이션 바의 뒤로가기 버튼과 미니앱 자체 헤더 및 뒤로가기 버튼이 함께 노출돼요. 중복된 버튼을 제거해 주세요." | CalculatorModal "← 뒤로가기" + 네이티브 네비바 중복 | 인앱 뒤로가기 제거 → X 닫기(aria-label="닫기") |
+| 내 연애 유형은? (2026-12-08 2차 반려) | 동일 사유 — 뒤로가기 중복 | 정적 페이지 7곳(About/Payment/Privacy/Products/RefundPolicy/Support/Terms)에 `navigate(-1)` + ArrowLeft 버튼 전부 존재 | 7개 페이지 버튼 블록 통째 제거 + 미사용 import 정리. **grep은 src/pages까지 전체 검색 필수** — 컴포넌트만 보면 놓침 |
+
+### 추가로 같이 고친 것 (같은 제출에 포함)
+- 외부 CDN 자산 전부 로컬 번들화: jsdelivr 타로 이미지 27개 → `public/tarot/`, cloudfront mp4 → `public/video/hero.mp4` (콘텐츠는 토스 도메인 내 렌더링 원칙)
+- 공유 링크: `navigator.share`/`mailto`의 `window.location.href` → `Share.createLink({path:'intoss://<appName>', ogImageUrl})` (토스 스킴으로 미니앱 직접 진입)
+- og:image는 반드시 **절대 https URL** (상대경로 불가) — `https://<도메인>/tarot/00-TheFool.webp`
 
 ### 기타 주의 (반려는 아니지만 제출 불가/리스크)
 - 테스트 푸시 미실시 → 검토 요청 버튼 비활성

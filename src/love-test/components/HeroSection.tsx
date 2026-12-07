@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Heart, Menu, X } from 'lucide-react';
 import { useLanguage, Language } from '../context/LanguageContext';
 
-const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260228_065522_522e2295-ba22-457e-8fdb-fbcd68109c73.mp4';
+const VIDEO_URL = '/video/hero.mp4';
 
 const LANGUAGES: { code: Language; name: string }[] = [
   { code: 'ko', name: '한국어' },
